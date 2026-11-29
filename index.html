@@ -252,6 +252,11 @@
 }
 @media(prefers-reduced-motion:reduce){#landingPage *,#cookieBanner *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+
+.lp-footer-legal-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px 13px;max-width:390px}
+.lp-footer-legal-links a{font-size:9px;color:#577064;text-decoration:underline;text-underline-offset:2px}
+.lp-footer-legal-links a:hover{color:#1d6b50}
+@media(max-width:760px){.lp-footer-legal-links{justify-content:flex-start;max-width:none}}
 </style>
 </head>
 <body>
@@ -392,7 +397,7 @@
           <p>Razão social/nome, CPF/CNPJ, endereço e contatos oficiais não foram informados. Os campos abaixo estão marcados como pendentes. Esta página não deve ser considerada documentação final enquanto esses dados não forem completados e revisados.</p>
         </div>
         <div class="lp-legal-list">
-          <details class="lp-legal-item">
+          <details class="lp-legal-item" id="politica-privacidade">
             <summary><span class="lp-legal-index">01</span><span class="lp-legal-title">Política de Privacidade e Proteção de Dados (LGPD)</span><span class="lp-legal-plus" aria-hidden="true">+</span></summary>
             <div class="lp-legal-body">
               <p><strong>Última atualização: 29 de novembro de 2026.</strong></p>
@@ -425,7 +430,7 @@
             </div>
           </details>
 
-          <details class="lp-legal-item">
+          <details class="lp-legal-item" id="termos-de-uso">
             <summary><span class="lp-legal-index">02</span><span class="lp-legal-title">Termos de Uso</span><span class="lp-legal-plus" aria-hidden="true">+</span></summary>
             <div class="lp-legal-body">
               <p><strong>Última atualização: 29 de novembro de 2026.</strong> Ao utilizar a plataforma, o usuário concorda em respeitar estes termos e a legislação aplicável.</p>
@@ -454,7 +459,7 @@
             </div>
           </details>
 
-          <details class="lp-legal-item">
+          <details class="lp-legal-item" id="politica-cookies">
             <summary><span class="lp-legal-index">03</span><span class="lp-legal-title">Política de Cookies e Preferências</span><span class="lp-legal-plus" aria-hidden="true">+</span></summary>
             <div class="lp-legal-body">
               <p><strong>Última atualização: 29 de novembro de 2026.</strong> O código atual não integra Google Analytics, Meta Pixel ou scripts de publicidade comportamental. A aplicação usa armazenamento local do navegador (localStorage) para sessão de autenticação, dados locais/cache da conta e preferências. Esse armazenamento não é um cookie HTTP, mas pode guardar informações no dispositivo e é informado por transparência.</p>
@@ -468,7 +473,7 @@
             </div>
           </details>
 
-          <details class="lp-legal-item">
+          <details class="lp-legal-item" id="informacoes-consumidor">
             <summary><span class="lp-legal-index">04</span><span class="lp-legal-title">Informações comerciais e direitos do consumidor</span><span class="lp-legal-plus" aria-hidden="true">+</span></summary>
             <div class="lp-legal-body">
               <p><strong>Situação atual:</strong> esta versão apresenta uma plataforma de organização financeira e não contém catálogo, checkout, cobrança, contratação paga ou entrega de produtos. Assim, preços, parcelamento, frete, prazo de entrega e política de troca de produtos não se aplicam à operação atualmente publicada.</p>
@@ -481,7 +486,7 @@
             </div>
           </details>
 
-          <details class="lp-legal-item">
+          <details class="lp-legal-item" id="propriedade-intelectual">
             <summary><span class="lp-legal-index">05</span><span class="lp-legal-title">Propriedade intelectual e direitos autorais</span><span class="lp-legal-plus" aria-hidden="true">+</span></summary>
             <div class="lp-legal-body">
               <p>O nome, a identidade visual, a logomarca LKS INVESTIMENTOS, os textos, a organização visual e os materiais próprios são protegidos pela legislação aplicável, sem prejuízo dos direitos de terceiros. Não é concedida autorização geral para reproduzir, modificar, revender ou redistribuir esses materiais.</p>
@@ -490,7 +495,7 @@
             </div>
           </details>
 
-          <details class="lp-legal-item">
+          <details class="lp-legal-item" id="acessibilidade-e-seguranca">
             <summary><span class="lp-legal-index">06</span><span class="lp-legal-title">Segurança, registros de acesso e acessibilidade</span><span class="lp-legal-plus" aria-hidden="true">+</span></summary>
             <div class="lp-legal-body">
               <h3>Segurança</h3>
@@ -514,6 +519,14 @@
     <div class="lp-container lp-footer-inner">
       <a class="lp-brand lp-footer-brand" href="#inicio"><img src="assets/lks-investimentos-logo-v2.svg?v=3" alt=""><span><strong>LKS INVESTIMENTOS</strong><small>GESTÃO FINANCEIRA E PATRIMONIAL</small></span></a>
       <div class="lp-footer-copy">© 2026 LKS INVESTIMENTOS. Todos os direitos reservados.<br><small>Ferramenta de organização e acompanhamento financeiro. Não constitui recomendação de investimento.</small><br><button type="button" class="lp-footer-cookie" onclick="openCookieSettings()">Preferências de cookies</button></div>
+      <nav class="lp-footer-legal-links" aria-label="Políticas e documentos legais">
+        <a href="#politica-privacidade">Privacidade</a>
+        <a href="#termos-de-uso">Termos de uso</a>
+        <a href="#politica-cookies">Cookies</a>
+        <a href="#informacoes-consumidor">Direitos do consumidor</a>
+        <a href="#propriedade-intelectual">Direitos autorais</a>
+        <a href="#acessibilidade-e-seguranca">Acessibilidade e segurança</a>
+      </nav>
     </div>
   </footer>
 </div>
