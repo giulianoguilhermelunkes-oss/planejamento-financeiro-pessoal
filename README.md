@@ -1,6 +1,6 @@
-# Planejamento Financeiro Pessoal
+# LKS INVESTIMENTOS
 
-Aplicação web para gestão de receitas, despesas, orçamento, investimentos, patrimônio, dívidas, reserva de emergência, metas e relatórios.
+Plataforma de gestão financeira e patrimonial para controle de receitas, despesas, orçamento, investimentos, patrimônio, dívidas, reserva de emergência, metas e relatórios.
 
 ## URLs e infraestrutura
 
