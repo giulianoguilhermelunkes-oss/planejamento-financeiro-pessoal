@@ -108,7 +108,7 @@
 
     <section class="page" id="page-settings">
       <div class="page-head"><div><div class="eyebrow">Preferências e segurança dos dados</div><h1>Configurações</h1><p>Defina parâmetros pessoais, exporte uma cópia dos dados e restaure o planejamento quando necessário.</p></div></div>
-      <div class="panel" style="margin-bottom:15px"><div class="panel-head"><div><h2>Banco de dados na nuvem</h2><p>Conexão com PostgreSQL do Supabase. Os registros são separados por usuário.</p></div><span class="tag" id="cloudSettingsBadge">Não conectado</span></div><div id="cloudSettingsText" class="small-muted">Os dados estão sendo mantidos neste navegador. Configure um projeto Supabase para habilitar autenticação e sincronização entre dispositivos.</div><div class="cloud-settings-actions"><button class="btn primary" onclick="syncCloudNow()" id="cloudSyncButton" disabled>↓ Baixar versão da nuvem</button><button class="btn" onclick="forceUploadCloudNow()" id="cloudUploadButton" disabled>↑ Substituir nuvem pelos dados locais</button><button class="btn" onclick="showCloudGate(true)">Configurar conexão / entrar</button><button class="btn danger" onclick="signOutCloud()" id="cloudSignOutButton" disabled>Sair da conta</button></div><div class="note warning"><strong>Segurança:</strong> no HTML, use somente a chave publicável (sb_publishable_...) ou a chave legada anon. Nunca coloque a chave secret/service_role no navegador. A proteção dos dados depende também das políticas RLS do script SQL fornecido.</div></div>
+      <div class="panel" style="margin-bottom:15px"><div class="panel-head"><div><h2>Banco de dados na nuvem</h2><p>Conexão com PostgreSQL do Supabase. Os registros são separados por usuário.</p></div><span class="tag" id="cloudSettingsBadge">Não conectado</span></div><div id="cloudSettingsText" class="small-muted">Os dados estão sendo mantidos neste navegador. Configure um projeto Supabase para habilitar autenticação e sincronização entre dispositivos.</div><div class="cloud-settings-actions"><button class="btn primary" onclick="syncCloudNow()" id="cloudSyncButton" disabled>↓ Baixar versão da nuvem</button><button class="btn" onclick="forceUploadCloudNow()" id="cloudUploadButton" disabled>↑ Substituir nuvem pelos dados locais</button><button class="btn" onclick="showCloudGate(true)">Configurar conexão / entrar</button><button class="btn danger" onclick="signOutCloud()" id="cloudSignOutButton" disabled>Sair da conta</button></div><div class="note warning"><strong>Segurança:</strong> cada conta acessa somente seus próprios registros. O sistema salva um identificador deste navegador, nome aproximado do navegador/sistema e o último acesso. Não coleta localização nem tenta identificar o hardware físico.</div><div class="cloud-box"><strong>Dispositivos reconhecidos nesta conta</strong><p>O dispositivo é reconhecido por um identificador aleatório armazenado neste perfil do navegador. Limpar os dados do navegador ou usar outro perfil cria um novo registro.</p><div id="userDevicesList" class="small-muted" style="margin-top:8px">Entre na conta para consultar os dispositivos.</div><div class="cloud-settings-actions"><button class="btn small" onclick="loadUserDevices()" id="loadDevicesButton" disabled>Atualizar dispositivos</button></div></div></div>
       <div class="grid settings-grid"><div class="panel"><div class="panel-head"><div><h2>Parâmetros financeiros</h2><p>Usados nos indicadores e no cálculo da reserva.</p></div></div><form id="settingsForm"><div class="form-grid"><div class="field full"><label for="essentialMonthly">Despesas essenciais mensais (R$)</label><input id="essentialMonthly" type="number" min="0" step="0.01" placeholder="Ex.: 3000"></div><div class="field"><label for="reserveMonthsSetting">Cobertura desejada</label><select id="reserveMonthsSetting"><option value="3">3 meses</option><option value="6">6 meses</option><option value="9">9 meses</option><option value="12">12 meses</option></select></div><div class="field"><label for="defaultMonth">Mês padrão do painel</label><input id="defaultMonth" type="month"></div></div><div class="form-actions"><button class="btn primary" type="submit">Salvar parâmetros</button></div></form><div class="note"><strong>Referência de reserva:</strong> 3 a 6 meses podem ser adequados para renda estável; 6 a 12 meses podem fazer mais sentido para renda variável ou maior instabilidade. Ajuste conforme sua realidade.</div></div>
       <div class="panel"><div class="panel-head"><div><h2>Backup e portabilidade</h2><p>Backup independente da conexão com a nuvem.</p></div></div><div class="file-actions"><button class="btn primary" onclick="exportBackup()">⇩ Baixar backup JSON</button><button class="btn" onclick="document.getElementById('importFile').click()">⇧ Importar backup</button><button class="btn" onclick="exportCSV()">⇩ Exportar lançamentos CSV</button><input class="hidden" type="file" id="importFile" accept=".json,application/json"></div><div class="note warning"><strong>Importante:</strong> o armazenamento local não é sincronizado automaticamente entre dispositivos e pode ser apagado ao limpar os dados do navegador. Baixe backups regularmente e mantenha uma cópia segura.</div><div style="margin-top:18px"><button class="btn danger" onclick="resetData()">Apagar todos os dados locais</button></div></div></div>
       <div class="panel" style="margin-top:15px"><div class="panel-head"><div><h2>Orientações de gestão financeira</h2><p>Princípios para manter o planejamento consistente.</p></div></div><div class="grid section-grid"><div><div class="metric-line"><span>1. Registre tudo</span><strong>Sem omissões</strong></div><div class="metric-line"><span>2. Separe pessoa física e empresa</span><strong>Contas distintas</strong></div><div class="metric-line"><span>3. Provisione gastos anuais</span><strong>Mensalmente</strong></div><div class="metric-line"><span>4. Quite dívidas caras</span><strong>Antes de arriscar</strong></div></div><div><div class="metric-line"><span>5. Preserve liquidez</span><strong>Reserva adequada</strong></div><div class="metric-line"><span>6. Diversifique investimentos</span><strong>Conforme o risco</strong></div><div class="metric-line"><span>7. Atualize o patrimônio</span><strong>Todo mês</strong></div><div class="metric-line"><span>8. Revise as metas</span><strong>A cada trimestre</strong></div></div></div></div>
@@ -118,31 +118,60 @@
 </main>
 </div>
 
-<div class="auth-gate" id="authGate" aria-modal="true" role="dialog" aria-labelledby="authTitle">
+<div class="auth-gate show" id="authGate" aria-modal="true" role="dialog" aria-labelledby="authTitle">
   <div class="auth-card">
     <div class="auth-brand"><div class="auth-brand-mark">$</div><div><strong>PLANEJAMENTO FINANCEIRO</strong><small style="display:block;color:#7b8981;font-size:9px;letter-spacing:.12em;margin-top:2px">GESTÃO PESSOAL E PATRIMONIAL</small></div></div>
     <div id="cloudSetupBox">
-      <h1 id="authTitle">Conectar banco de dados</h1>
-      <p>Informe os dados do seu projeto Supabase. Eles serão guardados neste navegador; a chave utilizada deve ser a publicável, nunca uma chave secreta.</p>
+      <h1>Conectar banco de dados</h1>
+      <p>Configuração técnica do projeto Supabase. Depois de vinculada, cada usuário acessa seus dados por uma conta individual de e-mail e senha.</p>
       <div class="auth-fields">
         <div class="field"><label for="cloudUrlInput">Project URL</label><input id="cloudUrlInput" type="url" placeholder="https://seu-projeto.supabase.co" autocomplete="url"></div>
         <div class="field"><label for="cloudKeyInput">Publishable key / anon key</label><input id="cloudKeyInput" type="password" placeholder="sb_publishable_..." autocomplete="off"></div>
       </div>
-      <div class="auth-actions"><button class="btn primary" onclick="saveCloudConfig()">Salvar conexão</button><button class="btn" onclick="enterLocalMode()">Continuar somente neste navegador</button></div>
-      <p class="auth-small">Antes, crie o projeto no Supabase e execute o arquivo SQL incluído no pacote. O banco não é criado automaticamente por este HTML.</p>
+      <div class="auth-actions"><button class="btn primary" onclick="saveCloudConfig()">Salvar conexão</button></div>
+      <p class="auth-small">Esta etapa será preenchida automaticamente quando o projeto Supabase for vinculado ao sistema. Nunca use uma chave secret ou service_role no navegador.</p>
     </div>
     <div id="cloudLoginBox" style="display:none">
-      <h1>Entrar na sua conta</h1>
-      <p>Use seu e-mail e senha do Supabase Auth para acessar seus dados financeiros sincronizados.</p>
-      <div class="auth-fields">
-        <div class="field"><label for="authEmail">E-mail</label><input id="authEmail" type="email" autocomplete="username" placeholder="seuemail@exemplo.com"></div>
-        <div class="field"><label for="authPassword">Senha</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Mínimo de 6 caracteres"></div>
+      <div id="authLoginPanel">
+        <h1 id="authTitle">Entrar na sua conta</h1>
+        <p>Use o e-mail confirmado e sua senha. Cada conta possui dados financeiros privados e independentes.</p>
+        <div class="auth-fields">
+          <div class="field"><label for="authEmail">E-mail</label><input id="authEmail" type="email" autocomplete="username" placeholder="seuemail@gmail.com"></div>
+          <div class="field"><label for="authPassword">Senha</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Sua senha"></div>
+        </div>
+        <div class="auth-actions"><button class="btn primary" onclick="signInCloud()">Entrar</button><button class="btn" onclick="showForgotPassword()">Esqueci minha senha</button></div>
+        <div class="auth-divider"></div>
+        <button class="btn ghost" onclick="setAuthMode('signup')">Criar uma conta nova</button>
+      </div>
+      <div id="authSignupPanel" style="display:none">
+        <h1>Criar conta</h1>
+        <p>Cadastre seu e-mail e crie uma senha. A confirmação será enviada para sua caixa de entrada.</p>
+        <div class="auth-fields">
+          <div class="field"><label for="authSignupEmail">E-mail</label><input id="authSignupEmail" type="email" autocomplete="email" placeholder="seuemail@gmail.com"></div>
+          <div class="field"><label for="authSignupPassword">Criar senha</label><input id="authSignupPassword" type="password" autocomplete="new-password" placeholder="Mínimo de 8 caracteres"></div>
+          <div class="field"><label for="authSignupConfirm">Confirmar senha</label><input id="authSignupConfirm" type="password" autocomplete="new-password" placeholder="Digite a senha novamente"></div>
+        </div>
+        <div class="auth-actions"><button class="btn primary" onclick="signUpCloud()">Cadastrar e-mail</button><button class="btn" onclick="setAuthMode('login')">Voltar para entrar</button></div>
+      </div>
+      <div id="authForgotPanel" style="display:none">
+        <h1>Recuperar senha</h1>
+        <p>Informe o e-mail da conta. Enviaremos um link para você cadastrar uma nova senha.</p>
+        <div class="auth-fields">
+          <div class="field"><label for="authForgotEmail">E-mail cadastrado</label><input id="authForgotEmail" type="email" autocomplete="email" placeholder="seuemail@gmail.com"></div>
+        </div>
+        <div class="auth-actions"><button class="btn primary" onclick="sendPasswordRecovery()">Enviar link de recuperação</button><button class="btn" onclick="setAuthMode('login')">Voltar</button></div>
+      </div>
+      <div id="passwordRecoveryBox" style="display:none">
+        <h1>Definir nova senha</h1>
+        <p>Digite e confirme sua nova senha para concluir a recuperação.</p>
+        <div class="auth-fields">
+          <div class="field"><label for="authNewPassword">Nova senha</label><input id="authNewPassword" type="password" autocomplete="new-password" placeholder="Mínimo de 8 caracteres"></div>
+          <div class="field"><label for="authNewPasswordConfirm">Confirmar nova senha</label><input id="authNewPasswordConfirm" type="password" autocomplete="new-password" placeholder="Repita a nova senha"></div>
+        </div>
+        <div class="auth-actions"><button class="btn primary" onclick="completePasswordRecovery()">Salvar nova senha</button></div>
       </div>
       <div id="authMessage" class="auth-message"></div>
-      <div class="auth-actions"><button class="btn primary" onclick="signInCloud()">Entrar</button><button class="btn" onclick="signUpCloud()">Criar conta</button><button class="btn ghost" onclick="enterLocalMode()">Usar modo local</button></div>
-      <div class="auth-divider"></div>
-      <button class="btn small" onclick="backToCloudSetup()">Alterar URL ou chave do projeto</button>
-      <p class="auth-small">Se o projeto exigir confirmação de e-mail, confirme a mensagem recebida antes de entrar. Cadastros e senhas são gerenciados pelo Supabase Auth.</p>
+      <p class="auth-small">O sistema nunca armazena sua senha. A autenticação e a recuperação são gerenciadas pelo Supabase Auth.</p>
     </div>
     <div id="authLoading" class="auth-message info" style="display:none"></div>
   </div>
@@ -153,7 +182,11 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 'use strict';
-const STORAGE_KEY='planejamentoFinanceiroPessoal_v1';
+const BASE_STORAGE_KEY='planejamentoFinanceiroPessoal_v1';
+let STORAGE_KEY=BASE_STORAGE_KEY;
+const DEFAULT_SUPABASE_URL='';
+const DEFAULT_SUPABASE_PUBLISHABLE_KEY='';
+const PUBLIC_SITE_URL='https://giulianoguilhermelunkes-oss.github.io/planejamento-financeiro-pessoal/';
 const CATEGORIES={income:['Salário','Renda extra','Serviços','Aluguéis','Rendimentos recebidos','Outras receitas'],expense:['Moradia','Alimentação','Transporte','Saúde','Educação','Lazer','Comunicações','Seguros','Impostos e taxas','Vestuário','Cuidados pessoais','Despesas anuais provisionadas','Dívidas e juros','Outras despesas'],transfer:['Entre contas próprias','Aporte em investimentos','Resgate de investimentos','Transferência para objetivos']};
 const COLORS=['#1d6b50','#c18b35','#477a9b','#9a8bc1','#ca7669','#6e9eaa','#82976b','#bf8e58','#7c8b98','#b56f92'];
 const MONTHS=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
@@ -169,30 +202,212 @@ function freshData(){return {transactions:[],investments:[],assets:[],liabilitie
 function loadData(){try{const raw=localStorage.getItem(STORAGE_KEY);if(!raw)return freshData();const parsed=JSON.parse(raw);const base=freshData();return {...base,...parsed,settings:{...base.settings,...(parsed.settings||{})}}}catch(e){console.error(e);return freshData()}}
 let data=loadData(),editing=null;
 const CLOUD_CONFIG_KEY='planejamentoFinanceiroPessoal_supabase_v1';
-let cloudClient=null,cloudUser=null,cloudConfig=null,cloudLoadedUserId=null,cloudSaveTimer=null,cloudSaveQueue=Promise.resolve(),cloudLocalMode=false,cloudLastError='',cloudVersion=null,cloudConflict=false;
+const DEVICE_ID_KEY='planejamentoFinanceiroPessoal_device_id_v1';
+let cloudClient=null,cloudUser=null,cloudConfig=null,cloudLoadedUserId=null,cloudActivatingUserId=null,cloudSaveTimer=null,cloudSaveQueue=Promise.resolve(),cloudLocalMode=false,cloudLastError='',cloudVersion=null,cloudConflict=false;
 function hasMeaningfulLocalData(d=data){return ['transactions','investments','assets','liabilities','goals','snapshots'].some(k=>Array.isArray(d[k])&&d[k].length>0)||((d.settings?.essentialMonthly||0)>0)||((d.settings?.defaultMonth||currentMonth())!==currentMonth())}
 function normalizeFinancialData(incoming){const base=freshData();if(!incoming||typeof incoming!=='object'||Array.isArray(incoming))return base;return {...base,...incoming,settings:{...base.settings,...(incoming.settings||{})},transactions:Array.isArray(incoming.transactions)?incoming.transactions:[],investments:Array.isArray(incoming.investments)?incoming.investments:[],assets:Array.isArray(incoming.assets)?incoming.assets:[],liabilities:Array.isArray(incoming.liabilities)?incoming.liabilities:[],goals:Array.isArray(incoming.goals)?incoming.goals:[],budgets:Array.isArray(incoming.budgets)?incoming.budgets:base.budgets,snapshots:Array.isArray(incoming.snapshots)?incoming.snapshots:[]}}
 function readCloudConfig(){try{return JSON.parse(localStorage.getItem(CLOUD_CONFIG_KEY)||'null')}catch{return null}}
-function cloudStatus(text,state=''){const label=$('cloudStatusText'),dot=$('cloudDot');if(label)label.textContent=text;if(dot)dot.className='cloud-dot'+(state?' '+state:'');const badge=$('cloudSettingsBadge');if(badge){badge.textContent=text;badge.className='tag'+(state==='online'?' green':state==='error'?' red':'')}const detail=$('cloudSettingsText');if(detail)detail.textContent=cloudUser?`Conectado como ${cloudUser.email||'usuário autenticado'}. Alterações são salvas na nuvem e mantidas também neste navegador.`:cloudLocalMode?'Modo local ativo: os dados ficam somente neste navegador.':cloudConfig?'Projeto configurado, mas nenhuma conta está conectada. Entre para sincronizar.':'Os dados estão sendo mantidos neste navegador. Configure um projeto Supabase para habilitar autenticação e sincronização entre dispositivos.';if($('cloudSyncButton'))$('cloudSyncButton').disabled=!cloudUser;if($('cloudUploadButton'))$('cloudUploadButton').disabled=!cloudUser;if($('cloudSignOutButton'))$('cloudSignOutButton').disabled=!cloudUser}
-function showCloudGate(setup=false){$('authGate').classList.add('show');$('cloudSetupBox').style.display=setup||!cloudConfig?'block':'none';$('cloudLoginBox').style.display=setup||!cloudConfig?'none':'block';$('authMessage').className='auth-message';$('authMessage').textContent='';if(cloudConfig){$('cloudUrlInput').value=cloudConfig.url||'';$('cloudKeyInput').value=cloudConfig.key||''}}
+function cloudStatus(text,state=''){const label=$('cloudStatusText'),dot=$('cloudDot');if(label)label.textContent=text;if(dot)dot.className='cloud-dot'+(state?' '+state:'');const badge=$('cloudSettingsBadge');if(badge){badge.textContent=text;badge.className='tag'+(state==='online'?' green':state==='error'?' red':'')}const detail=$('cloudSettingsText');if(detail)detail.textContent=cloudUser?`Conectado como ${cloudUser.email||'usuário autenticado'}. Alterações são salvas na nuvem e mantidas também neste navegador.`:cloudLocalMode?'Modo local ativo: os dados ficam somente neste navegador.':cloudConfig?'Projeto configurado, mas nenhuma conta está conectada. Entre para sincronizar.':'Os dados estão sendo mantidos neste navegador. Configure um projeto Supabase para habilitar autenticação e sincronização entre dispositivos.';if($('cloudSyncButton'))$('cloudSyncButton').disabled=!cloudUser;if($('cloudUploadButton'))$('cloudUploadButton').disabled=!cloudUser;if($('cloudSignOutButton'))$('cloudSignOutButton').disabled=!cloudUser;if($('loadDevicesButton'))$('loadDevicesButton').disabled=!cloudUser}
+function showCloudGate(setup=false){
+  $('authGate').classList.add('show');
+  $('cloudSetupBox').style.display=setup||!cloudConfig?'block':'none';
+  $('cloudLoginBox').style.display=setup||!cloudConfig?'none':'block';
+  $('passwordRecoveryBox').style.display='none';
+  if(cloudConfig){$('cloudUrlInput').value=cloudConfig.url||'';$('cloudKeyInput').value=cloudConfig.key||''}
+  setAuthMode('login');
+  const message=$('authMessage');if(message){message.className='auth-message';message.textContent=''}
+}
 function hideCloudGate(){$('authGate').classList.remove('show')}
-function showAuthMessage(message,type='info'){const el=$('authMessage');el.textContent=message;el.className=`auth-message show ${type}`}
-function showAuthLoading(message){const el=$('authLoading');el.textContent=message;el.style.display='block';setTimeout(()=>{el.style.display='none'},5000)}
+function showAuthMessage(message,type='info'){const el=$('authMessage');el.textContent=message;el.className='auth-message show '+type}
+function showAuthLoading(message){const el=$('authLoading');el.textContent=message;el.style.display='block'}
 function enterLocalMode(){cloudLocalMode=true;cloudUser=null;hideCloudGate();cloudStatus('Somente neste navegador','');renderAll()}
 function backToCloudSetup(){showCloudGate(true)}
+function setAuthMode(mode){
+  $('cloudSetupBox').style.display='none';$('cloudLoginBox').style.display='block';$('passwordRecoveryBox').style.display='none';
+  $('authLoginPanel').style.display=mode==='login'?'block':'none';
+  $('authSignupPanel').style.display=mode==='signup'?'block':'none';
+  $('authForgotPanel').style.display=mode==='forgot'?'block':'none';
+  const msg=$('authMessage');if(msg){msg.className='auth-message';msg.textContent=''}
+}
+function showForgotPassword(){
+  $('authForgotEmail').value=$('authEmail').value.trim();
+  setAuthMode('forgot');
+}
+function showPasswordRecoveryBox(){
+  $('cloudSetupBox').style.display='none';$('cloudLoginBox').style.display='block';
+  $('authLoginPanel').style.display='none';$('authSignupPanel').style.display='none';$('authForgotPanel').style.display='none';
+  $('passwordRecoveryBox').style.display='block';
+  $('authGate').classList.add('show');
+  showAuthMessage('Link validado. Cadastre sua nova senha.','success');
+}
 function initCloudClient(cfg){if(!window.supabase?.createClient)throw new Error('A biblioteca Supabase não carregou. Verifique sua conexão com a internet.');cloudConfig=cfg;cloudClient=window.supabase.createClient(cfg.url,cfg.key,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}})}
 async function saveCloudConfig(){const url=$('cloudUrlInput').value.trim().replace(/\/$/,''),key=$('cloudKeyInput').value.trim();if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)){showAuthMessage('Informe a URL do projeto no formato https://seu-projeto.supabase.co.','error');return}if(!key||key.toLowerCase().includes('service_role')||key.startsWith('sb_secret_')){showAuthMessage('Use a chave publicável (sb_publishable_...) ou anon. Chaves secret/service_role não podem ficar no HTML.','error');return}try{if(cloudClient){try{await cloudClient.auth.signOut()}catch{}}const cfg={url,key};localStorage.setItem(CLOUD_CONFIG_KEY,JSON.stringify(cfg));initCloudClient(cfg);cloudLocalMode=false;$('cloudSetupBox').style.display='none';$('cloudLoginBox').style.display='block';showAuthMessage('Conexão configurada. Agora entre ou crie sua conta.','success');cloudStatus('Projeto configurado','')}catch(e){showAuthMessage(e.message||'Não foi possível configurar o projeto.','error')}}
-async function signUpCloud(){if(!cloudClient){showAuthMessage('Configure primeiro a URL e a chave do projeto.','error');return}const email=$('authEmail').value.trim(),password=$('authPassword').value;if(!email||password.length<6){showAuthMessage('Informe um e-mail válido e uma senha com pelo menos 6 caracteres.','error');return}try{const {data:result,error}=await cloudClient.auth.signUp({email,password});if(error)throw error;if(result.session){await activateCloudUser(result.session.user)}else{showAuthMessage('Cadastro iniciado. Verifique seu e-mail e confirme a conta. Depois, volte e entre com sua senha.','success')}}catch(e){showAuthMessage(e.message||'Falha ao criar a conta.','error')}}
-async function signInCloud(){if(!cloudClient){showAuthMessage('Configure primeiro a URL e a chave do projeto.','error');return}const email=$('authEmail').value.trim(),password=$('authPassword').value;if(!email||!password){showAuthMessage('Informe seu e-mail e senha.','error');return}try{const {data:result,error}=await cloudClient.auth.signInWithPassword({email,password});if(error)throw error;await activateCloudUser(result.user)}catch(e){showAuthMessage(e.message||'Não foi possível entrar.','error')}}
+async function signUpCloud(){
+  if(!cloudClient){showAuthMessage('A conexão com o banco de dados ainda não foi configurada.','error');return}
+  const email=$('authSignupEmail').value.trim().toLowerCase();
+  const password=$('authSignupPassword').value;
+  const confirmPassword=$('authSignupConfirm').value;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showAuthMessage('Informe um endereço de e-mail válido.','error');return}
+  if(password.length<8){showAuthMessage('Use uma senha com pelo menos 8 caracteres.','error');return}
+  if(password!==confirmPassword){showAuthMessage('As senhas não coincidem.','error');return}
+  try{
+    const {data:result,error}=await cloudClient.auth.signUp({email,password,options:{emailRedirectTo:PUBLIC_SITE_URL}});
+    if(error)throw error;
+    if(result.session&&result.user){await activateCloudUser(result.user)}
+    else{showAuthMessage('Cadastro recebido. Abra o e-mail enviado pelo Supabase e confirme seu endereço. Depois, entre com sua senha.','success')}
+  }catch(e){showAuthMessage(e.message||'Falha ao criar a conta.','error')}
+}
+async function signInCloud(){
+  if(!cloudClient){showAuthMessage('A conexão com o banco de dados ainda não foi configurada.','error');return}
+  const email=$('authEmail').value.trim().toLowerCase(),password=$('authPassword').value;
+  if(!email||!password){showAuthMessage('Informe seu e-mail e sua senha.','error');return}
+  try{
+    const {data:result,error}=await cloudClient.auth.signInWithPassword({email,password});
+    if(error)throw error;
+    await activateCloudUser(result.user);
+  }catch(e){showAuthMessage(e.message||'Não foi possível entrar. Confira e-mail e senha.','error')}
+}
+async function sendPasswordRecovery(){
+  if(!cloudClient){showAuthMessage('O serviço de autenticação ainda não foi configurado.','error');return}
+  const email=$('authForgotEmail').value.trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showAuthMessage('Informe o e-mail cadastrado.','error');return}
+  try{
+    const {error}=await cloudClient.auth.resetPasswordForEmail(email,{redirectTo:PUBLIC_SITE_URL});
+    if(error)throw error;
+    showAuthMessage('Solicitação enviada. Se o endereço estiver cadastrado, você receberá um e-mail com o link para redefinir a senha. Verifique também o spam.','success');
+  }catch(e){showAuthMessage(e.message||'Não foi possível solicitar a recuperação.','error')}
+}
+async function completePasswordRecovery(){
+  if(!cloudClient){showAuthMessage('Conexão indisponível.','error');return}
+  const password=$('authNewPassword').value,confirmPassword=$('authNewPasswordConfirm').value;
+  if(password.length<8){showAuthMessage('A nova senha deve ter pelo menos 8 caracteres.','error');return}
+  if(password!==confirmPassword){showAuthMessage('As senhas não coincidem.','error');return}
+  try{
+    const {error}=await cloudClient.auth.updateUser({password});
+    if(error)throw error;
+    $('authNewPassword').value='';$('authNewPasswordConfirm').value='';
+    showAuthMessage('Senha alterada. Sua conta está atualizada.','success');
+    setTimeout(()=>{if(cloudUser)hideCloudGate();else setAuthMode('login')},1200);
+  }catch(e){showAuthMessage(e.message||'Não foi possível alterar a senha. Solicite um novo link de recuperação.','error')}
+}
+function getDeviceId(){
+  let id=localStorage.getItem(DEVICE_ID_KEY);
+  if(!id){id=window.crypto?.randomUUID?window.crypto.randomUUID():('dev-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2));localStorage.setItem(DEVICE_ID_KEY,id)}
+  return id;
+}
+function getDeviceLabel(){
+  const ua=navigator.userAgent||'';
+  const browser=/Edg\//.test(ua)?'Microsoft Edge':/Firefox\//.test(ua)?'Mozilla Firefox':/OPR\//.test(ua)?'Opera':/Chrome\//.test(ua)?'Google Chrome':/Safari\//.test(ua)?'Safari':'Navegador';
+  const os=/Windows NT/.test(ua)?'Windows':/Android/.test(ua)?'Android':/(iPhone|iPad|iPod)/.test(ua)?'iOS/iPadOS':/Mac OS X/.test(ua)?'macOS':/Linux/.test(ua)?'Linux':'Sistema não identificado';
+  return browser+' em '+os;
+}
+async function registerCurrentDevice(user){
+  const payload={user_id:user.id,device_id:getDeviceId(),device_label:getDeviceLabel(),user_agent:(navigator.userAgent||'').slice(0,500),last_seen_at:new Date().toISOString()};
+  const {error}=await cloudClient.from('user_devices').upsert(payload,{onConflict:'user_id,device_id'});
+  if(error)throw error;
+}
+async function loadUserDevices(){
+  const target=$('userDevicesList');
+  if(!target)return;
+  if(!cloudClient||!cloudUser){target.textContent='Entre na conta para consultar os dispositivos.';return}
+  target.textContent='Carregando dispositivos...';
+  const {data:rows,error}=await cloudClient.from('user_devices').select('device_id,device_label,last_seen_at').eq('user_id',cloudUser.id).order('last_seen_at',{ascending:false});
+  if(error){target.textContent='Não foi possível carregar a lista: '+error.message;return}
+  target.textContent='';
+  if(!rows?.length){target.textContent='Nenhum dispositivo registrado ainda.';return}
+  rows.forEach(row=>{
+    const line=document.createElement('div');line.style.cssText='padding:8px 0;border-bottom:1px solid #e7eee9;font-size:11px;color:#526159';
+    const current=row.device_id===getDeviceId();
+    const date=row.last_seen_at?new Date(row.last_seen_at).toLocaleString('pt-BR'):'data não disponível';
+    line.textContent=row.device_label+(current?' · Este dispositivo':'')+' · Último acesso: '+date;
+    target.appendChild(line);
+  });
+}
 async function replaceCloudSnapshot(userId,snapshot){const {data:saved,error}=await cloudClient.from('user_financial_data').upsert({user_id:userId,data:snapshot},{onConflict:'user_id'}).select('updated_at').single();if(error)throw error;cloudVersion=saved.updated_at;cloudConflict=false;return saved}
-async function activateCloudUser(user){cloudUser=user;cloudLocalMode=false;cloudStatus('Conectando...');try{const {data:row,error}=await cloudClient.from('user_financial_data').select('data,updated_at').eq('user_id',user.id).maybeSingle();if(error)throw error;const localHasData=hasMeaningfulLocalData();cloudConflict=false;if(row?.data){cloudVersion=row.updated_at;if(localHasData){const useCloud=confirm('Já existem dados na nuvem e dados neste navegador.\n\nOK = substituir os dados deste navegador pelos dados da nuvem.\nCancelar = enviar os dados locais para a nuvem, substituindo a versão atual da nuvem.\n\nBaixe um backup antes de escolher, se precisar preservar ambas as versões.');if(useCloud){data=normalizeFinancialData(row.data);localStorage.setItem(STORAGE_KEY,JSON.stringify(data))}else{await replaceCloudSnapshot(user.id,data)}}else{data=normalizeFinancialData(row.data);localStorage.setItem(STORAGE_KEY,JSON.stringify(data))}}else{cloudVersion=null;if(localHasData){const upload=confirm('Ainda não há dados para esta conta na nuvem.\n\nOK = enviar para a nuvem os dados que já estão neste navegador.\nCancelar = manter os dados somente neste navegador por enquanto.');if(upload){await replaceCloudSnapshot(user.id,data)}else{cloudUser=null;cloudLoadedUserId=null;cloudLocalMode=true;hideCloudGate();cloudStatus('Somente neste navegador');renderAll();return}}}cloudLoadedUserId=user.id;hideCloudGate();cloudStatus('Nuvem conectada','online');renderAll()}catch(e){cloudUser=null;cloudVersion=null;cloudStatus('Erro na conexão','error');showCloudGate(false);showAuthMessage('Não foi possível carregar a conta. Confirme se executou o SQL e habilitou o acesso à tabela: '+(e.message||'erro desconhecido'),'error')}}
+async function activateCloudUser(user){
+  if(!user?.id)return;
+  if(cloudLoadedUserId===user.id||cloudActivatingUserId===user.id)return;
+  cloudActivatingUserId=user.id;
+  const guestData=normalizeFinancialData(data);
+  const guestHasData=hasMeaningfulLocalData(guestData);
+  try{
+    cloudUser=user;cloudLocalMode=false;
+    STORAGE_KEY=BASE_STORAGE_KEY+'_user_'+user.id;
+    const accountLocalData=loadData();
+    const accountLocalHasData=hasMeaningfulLocalData(accountLocalData);
+    data=accountLocalData;
+    cloudStatus('Conectando...');
+    const {data:row,error}=await cloudClient.from('user_financial_data').select('data,updated_at').eq('user_id',user.id).maybeSingle();
+    if(error)throw error;
+    cloudConflict=false;
+    if(row?.data){
+      cloudVersion=row.updated_at;
+      if(accountLocalHasData){
+        const useCloud=confirm('Esta conta possui dados na nuvem e um cache local específico dela.\n\nOK = usar os dados da nuvem.\nCancelar = enviar o cache desta mesma conta para a nuvem.\n\nDados de outras contas não são misturados.');
+        if(useCloud)data=normalizeFinancialData(row.data);
+        else await replaceCloudSnapshot(user.id,accountLocalData);
+      }else data=normalizeFinancialData(row.data);
+      localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+    }else{
+      cloudVersion=null;
+      if(accountLocalHasData){
+        const upload=confirm('Não há dados na nuvem para esta conta, mas existe um cache local específico dela.\n\nOK = enviar o cache desta conta para a nuvem.\nCancelar = manter o cache local e começar a sincronizar quando fizer uma alteração.');
+        if(upload)await replaceCloudSnapshot(user.id,accountLocalData);
+      }else if(guestHasData){
+        const transfer=confirm('Foram encontrados dados locais sem vínculo com uma conta.\n\nSomente escolha OK se esses dados forem seus e você quiser transferi-los para '+(user.email||'esta conta')+'.\n\nCancelar = começar uma base vazia.');
+        if(transfer){data=guestData;localStorage.setItem(STORAGE_KEY,JSON.stringify(data));await replaceCloudSnapshot(user.id,data)}
+        else{data=freshData();localStorage.setItem(STORAGE_KEY,JSON.stringify(data));await replaceCloudSnapshot(user.id,data)}
+      }else{
+        data=freshData();localStorage.setItem(STORAGE_KEY,JSON.stringify(data));await replaceCloudSnapshot(user.id,data);
+      }
+    }
+    cloudLoadedUserId=user.id;
+    try{await registerCurrentDevice(user)}catch(deviceError){console.warn('Não foi possível registrar o dispositivo:',deviceError)}
+    hideCloudGate();cloudStatus('Nuvem sincronizada','online');renderAll();loadUserDevices();
+  }catch(e){
+    cloudUser=null;cloudLoadedUserId=null;cloudVersion=null;STORAGE_KEY=BASE_STORAGE_KEY;data=loadData();
+    cloudStatus('Erro na conexão','error');showCloudGate(false);
+    showAuthMessage('Não foi possível carregar a conta. Confirme se o SQL foi executado e se as tabelas estão acessíveis: '+(e.message||'erro desconhecido'),'error');
+  }finally{cloudActivatingUserId=null}
+}
 async function commitCloudSnapshot(userId,snapshot){if(cloudConflict)return false;if(cloudVersion){const {data:updated,error}=await cloudClient.from('user_financial_data').update({data:snapshot}).eq('user_id',userId).eq('updated_at',cloudVersion).select('updated_at').maybeSingle();if(error)throw error;if(!updated){cloudConflict=true;cloudStatus('Conflito de sincronização','error');return false}cloudVersion=updated.updated_at;return true}else{const {data:created,error}=await cloudClient.from('user_financial_data').insert({user_id:userId,data:snapshot}).select('updated_at').single();if(error){if(error.code==='23505'){cloudConflict=true;cloudStatus('Conflito de sincronização','error');return false}throw error}cloudVersion=created.updated_at;return true}}
 function scheduleCloudSave(){if(!cloudUser||!cloudClient||cloudConflict)return;clearTimeout(cloudSaveTimer);cloudStatus('Salvando...');cloudSaveTimer=setTimeout(()=>{const userId=cloudUser?.id;if(!userId||cloudConflict)return;const snapshot=JSON.parse(JSON.stringify(data));cloudSaveQueue=cloudSaveQueue.then(async()=>{if(!cloudClient||!cloudUser||cloudUser.id!==userId||cloudConflict)return;const saved=await commitCloudSnapshot(userId,snapshot);if(saved)cloudStatus('Nuvem sincronizada','online')}).catch(e=>{cloudLastError=e.message||'Erro desconhecido';cloudStatus('Falha ao salvar','error');console.error('Erro ao salvar na nuvem:',e)})},600)}
 async function flushCloudSave(){clearTimeout(cloudSaveTimer);if(cloudConflict)throw new Error('Existe um conflito entre este navegador e a nuvem. Baixe a versão da nuvem ou escolha explicitamente substituir a nuvem pelos dados locais antes de sair.');if(cloudUser&&cloudClient){const userId=cloudUser.id,snapshot=JSON.parse(JSON.stringify(data));cloudSaveQueue=cloudSaveQueue.then(async()=>{if(!cloudUser||cloudUser.id!==userId)return;const saved=await commitCloudSnapshot(userId,snapshot);if(!saved)throw new Error('Conflito de sincronização detectado.');});await cloudSaveQueue}}
 async function syncCloudNow(){if(!cloudUser||!cloudClient){showCloudGate(false);return}if(!confirm('Baixar os dados atualmente salvos na nuvem e substituir os dados abertos neste navegador? Alterações locais ainda não sincronizadas serão descartadas. Baixe um backup antes, se necessário.'))return;try{clearTimeout(cloudSaveTimer);await cloudSaveQueue;const {data:row,error}=await cloudClient.from('user_financial_data').select('data,updated_at').eq('user_id',cloudUser.id).maybeSingle();if(error)throw error;if(!row){alert('Não há registro na nuvem para esta conta.');return}data=normalizeFinancialData(row.data);cloudVersion=row.updated_at;cloudConflict=false;localStorage.setItem(STORAGE_KEY,JSON.stringify(data));renderAll();cloudStatus('Nuvem sincronizada','online');alert('Dados atualizados a partir da nuvem.')}catch(e){cloudStatus('Falha na sincronização','error');alert('Falha ao sincronizar: '+(e.message||'erro desconhecido'))}}
 async function forceUploadCloudNow(){if(!cloudUser||!cloudClient)return;if(!confirm('ATENÇÃO: isto substituirá integralmente a versão da nuvem pelos dados deste navegador. Faça um backup antes. Deseja continuar?'))return;try{clearTimeout(cloudSaveTimer);await cloudSaveQueue;await replaceCloudSnapshot(cloudUser.id,JSON.parse(JSON.stringify(data)));cloudConflict=false;cloudStatus('Nuvem sincronizada','online');alert('Os dados deste navegador foram enviados e substituíram a versão da nuvem.')}catch(e){cloudStatus('Falha ao enviar','error');alert('Falha ao enviar: '+(e.message||'erro desconhecido'))}}
-async function signOutCloud(){if(!cloudClient||!cloudUser)return;if(!confirm('Salvar as alterações pendentes e sair da conta? O cache local desta conta será removido deste navegador.'))return;try{await flushCloudSave();await cloudClient.auth.signOut();cloudUser=null;cloudLoadedUserId=null;cloudVersion=null;cloudConflict=false;data=freshData();localStorage.removeItem(STORAGE_KEY);renderAll();cloudStatus('Desconectado');showCloudGate(false)}catch(e){alert('Não foi possível concluir a saída: '+(e.message||'erro desconhecido'))}}
-async function initCloud(){cloudConfig=readCloudConfig();if(!cloudConfig){cloudStatus('Somente neste navegador');showCloudGate(true);return}try{initCloudClient(cloudConfig);$('cloudUrlInput').value=cloudConfig.url||'';$('cloudKeyInput').value=cloudConfig.key||'';const {data:sessionData,error}=await cloudClient.auth.getSession();if(error)throw error;if(sessionData.session){await activateCloudUser(sessionData.session.user)}else{cloudStatus('Aguardando login');showCloudGate(false)}cloudClient.auth.onAuthStateChange((event,session)=>{setTimeout(()=>{if(event==='SIGNED_OUT'){cloudUser=null;cloudLoadedUserId=null;cloudVersion=null;cloudConflict=false;showCloudGate(false);cloudStatus('Desconectado')}else if(session&&cloudUser?.id!==session.user.id){activateCloudUser(session.user)}},0)})}catch(e){cloudStatus('Configuração inválida','error');showCloudGate(true);showAuthMessage('Falha ao iniciar a conexão: '+(e.message||'verifique URL e chave.'),'error')}}
+async function signOutCloud(){
+  if(!cloudClient||!cloudUser)return;
+  if(!confirm('Salvar as alterações pendentes e sair da conta? O cache desta conta será mantido isolado neste navegador.'))return;
+  try{
+    await flushCloudSave();await cloudClient.auth.signOut();
+    cloudUser=null;cloudLoadedUserId=null;cloudVersion=null;cloudConflict=false;
+    STORAGE_KEY=BASE_STORAGE_KEY;data=loadData();renderAll();cloudStatus('Desconectado');showCloudGate(false);
+  }catch(e){alert('Não foi possível concluir a saída: '+(e.message||'erro desconhecido'))}
+}
+async function initCloud(){
+  const embedded=DEFAULT_SUPABASE_URL&&DEFAULT_SUPABASE_PUBLISHABLE_KEY?{url:DEFAULT_SUPABASE_URL,key:DEFAULT_SUPABASE_PUBLISHABLE_KEY}:null;
+  cloudConfig=embedded||readCloudConfig();
+  if(!cloudConfig){cloudStatus('Configuração pendente');showCloudGate(true);return}
+  try{
+    localStorage.setItem(CLOUD_CONFIG_KEY,JSON.stringify(cloudConfig));
+    initCloudClient(cloudConfig);
+    if($('cloudUrlInput'))$('cloudUrlInput').value=cloudConfig.url||'';
+    if($('cloudKeyInput'))$('cloudKeyInput').value=cloudConfig.key||'';
+    const {data:sessionData,error}=await cloudClient.auth.getSession();
+    if(error)throw error;
+    if(sessionData.session)await activateCloudUser(sessionData.session.user);
+    else{STORAGE_KEY=BASE_STORAGE_KEY;data=loadData();cloudStatus('Aguardando login');showCloudGate(false)}
+    cloudClient.auth.onAuthStateChange((event,session)=>{
+      setTimeout(()=>{
+        if(event==='PASSWORD_RECOVERY'){showPasswordRecoveryBox();return}
+        if(event==='SIGNED_OUT'){
+          cloudUser=null;cloudLoadedUserId=null;cloudVersion=null;cloudConflict=false;
+          STORAGE_KEY=BASE_STORAGE_KEY;data=loadData();showCloudGate(false);cloudStatus('Desconectado');
+        }else if(session&&cloudLoadedUserId!==session.user.id&&cloudActivatingUserId!==session.user.id){activateCloudUser(session.user)}
+      },0)
+    });
+  }catch(e){cloudStatus('Configuração inválida','error');showCloudGate(true);showAuthMessage('Falha ao iniciar a conexão: '+(e.message||'verifique URL, chave e estrutura SQL.'),'error')}
+}
 function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(data));renderAll();if(cloudUser)scheduleCloudSave()}
 function sum(arr,fn){return arr.reduce((a,x)=>a+Number(fn(x)||0),0)}
 function txForMonth(month){return data.transactions.filter(t=>t.date?.startsWith(month))}
