@@ -16,6 +16,7 @@
 
 /* Integração opcional com banco de dados na nuvem */
 .cloud-status{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:7px 10px;background:#fff;color:#526159;font-size:10px;white-space:nowrap}
+.admin-role-badge{display:inline-flex;margin-top:5px;padding:3px 6px;border-radius:5px;background:#dceee3;color:#1c6749;font-size:8px;font-weight:850;letter-spacing:.08em;white-space:nowrap}.admin-panel-content>div>strong{display:block;margin-top:3px;color:#1d6b50;font-size:14px}.admin-panel-content>p{font-size:11px;color:#68786f;margin:10px 0 0;line-height:1.7}
 .cloud-dot{width:7px;height:7px;border-radius:50%;background:#c18b35;display:inline-block}.cloud-dot.online{background:#23966b}.cloud-dot.error{background:#bd534b}
 .auth-gate{position:fixed;inset:0;background:rgba(12,25,20,.82);backdrop-filter:blur(8px);z-index:1000;display:none;align-items:center;justify-content:center;padding:22px;overflow:auto}
 .auth-gate.show{display:flex}.auth-card{width:min(100%,560px);background:#fff;border-radius:20px;box-shadow:0 24px 80px rgba(0,0,0,.28);padding:28px}
@@ -557,7 +558,7 @@
 
 <div class="app" id="financialApp" style="display:none">
 <aside class="sidebar">
-  <div class="brand"><img class="brand-logo" src="assets/lks-investimentos-mark.svg?v=2" alt="Logo LKS Investimentos"><div><strong>LKS INVESTIMENTOS</strong><small>Gestão financeira e patrimonial</small></div></div>
+  <div class="brand"><img class="brand-logo" src="assets/lks-investimentos-mark.svg?v=2" alt="Logo LKS Investimentos"><div><strong>LKS INVESTIMENTOS</strong><small>Gestão financeira e patrimonial</small><span id="adminRoleBadge" class="admin-role-badge" style="display:none">ADMINISTRADOR PRINCIPAL</span></div></div>
   <div class="nav-label">Visão geral</div>
   <nav class="nav" aria-label="Navegação principal">
     <button class="active" data-page="dashboard"><span class="ico">▦</span>Painel geral</button>
@@ -636,7 +637,11 @@
     </section>
 
     <section class="page" id="page-settings">
-      <div class="page-head"><div><div class="eyebrow">Preferências e segurança dos dados</div><h1>Configurações</h1><p>Defina parâmetros pessoais, exporte uma cópia dos dados e restaure o planejamento quando necessário.</p></div></div>
+      <div class="page-head"><div><div class="eyebrow">Preferências e segurança dos dados</div><h1>Configurações</h1><p>Defina parâmetros pessoais, exporte uma cópia dos dados e restaure o planejamento quando necessário.</p></div></div> 
+      <div class="panel admin-panel" id="adminAccessPanel" style="display:none;margin-bottom:15px">
+        <div class="panel-head"><div><h2>Administrador principal</h2><p>Perfil administrativo reservado e validado pelo banco de dados.</p></div><span class="tag green">Acesso autorizado</span></div>
+        <div class="admin-panel-content"><div><span class="small-muted">Conta administrativa</span><strong id="adminAccountEmail">—</strong></div><p>Esta conta está autorizada como administradora principal do LKS INVESTIMENTOS. A permissão é verificada no Supabase, não apenas pelo endereço de e-mail mostrado no navegador.</p><div class="note warning"><strong>Limite de acesso:</strong> a função administrativa não concede automaticamente acesso aos dados financeiros privados de outras contas. Ferramentas futuras de gestão de usuários devem aplicar permissões específicas no servidor.</div></div>
+      </div>
       <div class="panel" style="margin-bottom:15px"><div class="panel-head"><div><h2>Banco de dados na nuvem</h2><p>Conexão com PostgreSQL do Supabase. Os registros são separados por usuário.</p></div><span class="tag" id="cloudSettingsBadge">Não conectado</span></div><div id="cloudSettingsText" class="small-muted">Os dados estão sendo mantidos neste navegador. Configure um projeto Supabase para habilitar autenticação e sincronização entre dispositivos.</div><div class="cloud-settings-actions"><button class="btn primary" onclick="syncCloudNow()" id="cloudSyncButton" disabled>↓ Baixar versão da nuvem</button><button class="btn" onclick="forceUploadCloudNow()" id="cloudUploadButton" disabled>↑ Substituir nuvem pelos dados locais</button><button class="btn" onclick="showCloudGate(false)">Entrar / conta</button><button class="btn danger" onclick="signOutCloud()" id="cloudSignOutButton" disabled>Sair da conta</button></div><div class="note warning"><strong>Segurança:</strong> cada conta acessa somente seus próprios registros. O sistema salva um identificador deste navegador, nome aproximado do navegador/sistema e o último acesso. Não coleta localização nem tenta identificar o hardware físico.</div><div class="cloud-box"><strong>Dispositivos reconhecidos nesta conta</strong><p>O dispositivo é reconhecido por um identificador aleatório armazenado neste perfil do navegador. Limpar os dados do navegador ou usar outro perfil cria um novo registro.</p><div id="userDevicesList" class="small-muted" style="margin-top:8px">Entre na conta para consultar os dispositivos.</div><div class="cloud-settings-actions"><button class="btn small" onclick="loadUserDevices()" id="loadDevicesButton" disabled>Atualizar dispositivos</button></div></div></div>
       <div class="grid settings-grid"><div class="panel"><div class="panel-head"><div><h2>Parâmetros financeiros</h2><p>Usados nos indicadores e no cálculo da reserva.</p></div></div><form id="settingsForm"><div class="form-grid"><div class="field full"><label for="essentialMonthly">Despesas essenciais mensais (R$)</label><input id="essentialMonthly" type="number" min="0" step="0.01" placeholder="Ex.: 3000"></div><div class="field"><label for="reserveMonthsSetting">Cobertura desejada</label><select id="reserveMonthsSetting"><option value="3">3 meses</option><option value="6">6 meses</option><option value="9">9 meses</option><option value="12">12 meses</option></select></div><div class="field"><label for="defaultMonth">Mês padrão do painel</label><input id="defaultMonth" type="month"></div></div><div class="form-actions"><button class="btn primary" type="submit">Salvar parâmetros</button></div></form><div class="note"><strong>Referência de reserva:</strong> 3 a 6 meses podem ser adequados para renda estável; 6 a 12 meses podem fazer mais sentido para renda variável ou maior instabilidade. Ajuste conforme sua realidade.</div></div>
       <div class="panel"><div class="panel-head"><div><h2>Backup e portabilidade</h2><p>Backup independente da conexão com a nuvem.</p></div></div><div class="file-actions"><button class="btn primary" onclick="exportBackup()">⇩ Baixar backup JSON</button><button class="btn" onclick="document.getElementById('importFile').click()">⇧ Importar backup</button><button class="btn" onclick="exportCSV()">⇩ Exportar lançamentos CSV</button><input class="hidden" type="file" id="importFile" accept=".json,application/json"></div><div class="note warning"><strong>Importante:</strong> o armazenamento local não é sincronizado automaticamente entre dispositivos e pode ser apagado ao limpar os dados do navegador. Baixe backups regularmente e mantenha uma cópia segura.</div><div style="margin-top:18px"><button class="btn danger" onclick="resetData()">Apagar todos os dados locais</button></div></div></div>
@@ -675,6 +680,7 @@
       <div id="authSignupPanel" style="display:none">
         <h1>Criar conta</h1>
         <p>Cadastre seu e-mail e crie uma senha. A confirmação será enviada para sua caixa de entrada.</p>
+        <p class="auth-small">O e-mail administrativo reservado recebe o perfil de administrador automaticamente após a criação da conta. Os demais cadastros permanecem como usuários comuns.</p>
         <div class="auth-fields">
           <div class="field"><label for="authSignupEmail">E-mail</label><input id="authSignupEmail" type="email" autocomplete="email" placeholder="seuemail@gmail.com"></div>
           <div class="field"><label for="authSignupPassword">Criar senha</label><input id="authSignupPassword" type="password" autocomplete="new-password" placeholder="Mínimo de 8 caracteres"></div>
@@ -734,6 +740,7 @@ const CLOUD_CONFIG_KEY='planejamentoFinanceiroPessoal_supabase_v1';
 const DEVICE_ID_KEY='planejamentoFinanceiroPessoal_device_id_v1';
 let cloudClient=null,cloudUser=null,cloudConfig=null,cloudLoadedUserId=null,cloudActivatingUserId=null,cloudSaveTimer=null,cloudSaveQueue=Promise.resolve(),cloudLocalMode=false,cloudLastError='',cloudVersion=null,cloudConflict=false;
 let pendingCloudSessionUser=null;
+let currentUserIsAdmin=false;
 function hasMeaningfulLocalData(d=data){return ['transactions','investments','assets','liabilities','goals','snapshots'].some(k=>Array.isArray(d[k])&&d[k].length>0)||((d.settings?.essentialMonthly||0)>0)||((d.settings?.defaultMonth||currentMonth())!==currentMonth())}
 function normalizeFinancialData(incoming){const base=freshData();if(!incoming||typeof incoming!=='object'||Array.isArray(incoming))return base;return {...base,...incoming,settings:{...base.settings,...(incoming.settings||{})},transactions:Array.isArray(incoming.transactions)?incoming.transactions:[],investments:Array.isArray(incoming.investments)?incoming.investments:[],assets:Array.isArray(incoming.assets)?incoming.assets:[],liabilities:Array.isArray(incoming.liabilities)?incoming.liabilities:[],goals:Array.isArray(incoming.goals)?incoming.goals:[],budgets:Array.isArray(incoming.budgets)?incoming.budgets:base.budgets,snapshots:Array.isArray(incoming.snapshots)?incoming.snapshots:[]}}
 function readCloudConfig(){try{return JSON.parse(localStorage.getItem(CLOUD_CONFIG_KEY)||'null')}catch{return null}}
@@ -913,6 +920,16 @@ async function activateCloudUser(user){
   const guestHasData=hasMeaningfulLocalData(guestData);
   try{
     cloudUser=user;cloudLocalMode=false;
+    const {data:adminMembership,error:adminCheckError}=await cloudClient
+      .from('platform_admins')
+      .select('user_id')
+      .eq('user_id',user.id)
+      .maybeSingle();
+    if(adminCheckError)throw adminCheckError;
+    currentUserIsAdmin=!!adminMembership;
+    if($('adminRoleBadge'))$('adminRoleBadge').style.display=currentUserIsAdmin?'inline-flex':'none';
+    if($('adminAccessPanel'))$('adminAccessPanel').style.display=currentUserIsAdmin?'block':'none';
+    if($('adminAccountEmail'))$('adminAccountEmail').textContent=currentUserIsAdmin?(user.email||'Conta administrativa'):'—';
     STORAGE_KEY=BASE_STORAGE_KEY+'_user_'+user.id;
     const accountLocalData=loadData();
     const accountLocalHasData=hasMeaningfulLocalData(accountLocalData);
@@ -961,7 +978,7 @@ async function signOutCloud(){
   if(!confirm('Salvar as alterações pendentes e sair da conta? O cache desta conta será mantido isolado neste navegador.'))return;
   try{
     await flushCloudSave();await cloudClient.auth.signOut();
-    cloudUser=null;cloudLoadedUserId=null;cloudVersion=null;cloudConflict=false;
+    cloudUser=null;cloudLoadedUserId=null;cloudVersion=null;cloudConflict=false;currentUserIsAdmin=false;
     STORAGE_KEY=BASE_STORAGE_KEY;data=loadData();renderAll();cloudStatus('Desconectado');showLandingPage();
   }catch(e){alert('Não foi possível concluir a saída: '+(e.message||'erro desconhecido'))}
 }
@@ -993,7 +1010,7 @@ async function initCloud(){
       setTimeout(()=>{
         if(event==='PASSWORD_RECOVERY'){showPasswordRecoveryBox();return}
         if(event==='SIGNED_OUT'){
-          cloudUser=null;cloudLoadedUserId=null;cloudVersion=null;cloudConflict=false;pendingCloudSessionUser=null;
+          cloudUser=null;cloudLoadedUserId=null;cloudVersion=null;cloudConflict=false;pendingCloudSessionUser=null;currentUserIsAdmin=false;if($('adminRoleBadge'))$('adminRoleBadge').style.display='none';if($('adminAccessPanel'))$('adminAccessPanel').style.display='none';
           STORAGE_KEY=BASE_STORAGE_KEY;data=loadData();showLandingPage();cloudStatus('Desconectado');
         }else if(session&&cloudLoadedUserId!==session.user.id&&cloudActivatingUserId!==session.user.id){
           pendingCloudSessionUser=session.user;
@@ -1032,7 +1049,7 @@ function renderGoals(){const total=sum(data.goals,g=>g.target),current=sum(data.
 function reserveStats(){const reserveInv=sum(data.investments.filter(i=>i.isReserve&&['imediata','diária','até 1 dia'].includes((i.liquidity||'').toLowerCase())),i=>i.current);const reserveAssets=sum(data.assets.filter(a=>a.type==='Reserva de emergência'),a=>a.value);const reserve=reserveInv+reserveAssets,ess=Number(data.settings.essentialMonthly)||0,target=ess*(Number(data.settings.reserveMonths)||6);return {reserve,ess,target,months:ess?reserve/ess:0}}
 function last12(){const now=new Date(),months=[];for(let i=11;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`)}return months}
 function renderReports(){const months=last12(),ts=months.map(m=>totals(m)),income=sum(ts,x=>x.income),expense=sum(ts,x=>x.expense),positive=ts.filter(x=>x.income-x.expense>0).length,rate=income?(income-expense)/income*100:0,avg=expense/12,res=reserveStats();$('repSaving').textContent=pct(rate);$('repExpenseAvg').textContent=money(avg);$('repPositive').textContent=`${positive} de 12`;$('repReserve').textContent=`${number(res.months)} meses`;$('reserveValue').textContent=money(res.reserve);$('reserveTargetText').textContent=`Meta de reserva: ${money(res.target)} (${data.settings.reserveMonths} meses)`;$('reserveProgress').style.width=`${res.target?Math.min(100,res.reserve/res.target*100):0}%`;$('reserveEssentials').textContent=money(res.ess);$('reserveMonths').textContent=number(res.months);const debtRatio=income?sum(data.liabilities,l=>l.installment)/Math.max(1,income/12)*100:0;const invPercent=netWorth()>0?invCurrent()/netWorth()*100:0;$('indicators').innerHTML=[['Taxa de poupança acumulada',pct(rate)],['Média mensal de despesas',money(avg)],['Comprometimento mensal com parcelas',pct(debtRatio)],['Investimentos / patrimônio líquido',pct(invPercent)],['Patrimônio líquido atual',money(netWorth())]].map(x=>`<div class="metric-line"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join('');$('snapshotTable').innerHTML=data.snapshots.length?`<table><thead><tr><th>Data do registro</th><th>Ativos</th><th>Dívidas</th><th>Patrimônio líquido</th></tr></thead><tbody>${[...data.snapshots].sort((a,b)=>b.date.localeCompare(a.date)).map(s=>`<tr><td>${formatDate(s.date)}</td><td>${money(s.assets)}</td><td>${money(s.debt)}</td><td class="amount">${money(s.net)}</td></tr>`).join('')}</tbody></table>`:tableEmpty('Nenhuma posição histórica registrada.');}
-function renderSettings(){$('essentialMonthly').value=data.settings.essentialMonthly||'';$('reserveMonthsSetting').value=String(data.settings.reserveMonths||6);$('defaultMonth').value=data.settings.defaultMonth||currentMonth()}
+function renderSettings(){$('essentialMonthly').value=data.settings.essentialMonthly||'';$('reserveMonthsSetting').value=String(data.settings.reserveMonths||6);$('defaultMonth').value=data.settings.defaultMonth||currentMonth();if($('adminAccessPanel'))$('adminAccessPanel').style.display=currentUserIsAdmin?'block':'none';if($('adminAccountEmail'))$('adminAccountEmail').textContent=currentUserIsAdmin?(cloudUser?.email||'Conta administrativa'):'—'}
 function saveSettings(e){e.preventDefault();data.settings.essentialMonthly=Math.max(0,Number($('essentialMonthly').value)||0);data.settings.reserveMonths=Number($('reserveMonthsSetting').value)||6;data.settings.defaultMonth=$('defaultMonth').value||currentMonth();$('dashMonth').value=data.settings.defaultMonth;save();alert('Parâmetros salvos.')}
 function field(name,label,type='text',opts={}){return {name,label,type,...opts}}
 function selectField(name,label,options,extra={}){return {name,label,type:'select',options,...extra}}
