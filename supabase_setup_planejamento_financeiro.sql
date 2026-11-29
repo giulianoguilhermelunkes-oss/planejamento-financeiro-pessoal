@@ -75,3 +75,45 @@ comment on table public.user_financial_data is
     'Documento JSONB do Planejamento Financeiro Pessoal, isolado por usuário via RLS.';
 comment on column public.user_financial_data.data is
     'Contém receitas, despesas, transferências, investimentos, patrimônio, dívidas, metas, orçamento, snapshots e configurações.';
+-- Dispositivos/navegadores que acessaram a conta. O identificador é aleatório
+-- e fica no localStorage deste perfil de navegador; não é fingerprint do hardware.
+create table if not exists public.user_devices (
+    user_id uuid not null references auth.users (id) on delete cascade,
+    device_id text not null,
+    device_label text not null default 'Navegador',
+    user_agent text not null default '',
+    first_seen_at timestamptz not null default pg_catalog.now(),
+    last_seen_at timestamptz not null default pg_catalog.now(),
+    constraint user_devices_pkey primary key (user_id, device_id),
+    constraint user_devices_device_id_length check (pg_catalog.length(device_id) between 16 and 128),
+    constraint user_devices_label_length check (pg_catalog.length(device_label) <= 120),
+    constraint user_devices_user_agent_length check (pg_catalog.length(user_agent) <= 500)
+);
+
+alter table public.user_devices enable row level security;
+revoke all on table public.user_devices from anon, authenticated;
+grant select, insert, update, delete on table public.user_devices to authenticated;
+
+drop policy if exists "Users can read only their devices" on public.user_devices;
+create policy "Users can read only their devices"
+on public.user_devices for select to authenticated
+using ((select auth.uid()) = user_id);
+
+drop policy if exists "Users can register only their devices" on public.user_devices;
+create policy "Users can register only their devices"
+on public.user_devices for insert to authenticated
+with check ((select auth.uid()) = user_id);
+
+drop policy if exists "Users can update only their devices" on public.user_devices;
+create policy "Users can update only their devices"
+on public.user_devices for update to authenticated
+using ((select auth.uid()) = user_id)
+with check ((select auth.uid()) = user_id);
+
+drop policy if exists "Users can delete only their devices" on public.user_devices;
+create policy "Users can delete only their devices"
+on public.user_devices for delete to authenticated
+using ((select auth.uid()) = user_id);
+
+comment on table public.user_devices is
+    'Registros de navegadores/dispositivos por conta. O user_id é validado por RLS.';
