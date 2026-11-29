@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#152a26">
+<meta name="description" content="LKS Investimentos: plataforma de organização financeira e patrimonial para acompanhar receitas, despesas, orçamento, investimentos, patrimônio e metas.">
 <title>LKS INVESTIMENTOS | Gestão Financeira e Patrimonial</title>
 <style>
 :root{--bg:#f3f5f3;--panel:#fff;--ink:#1d2925;--muted:#718078;--line:#e3e9e5;--green:#1d6b50;--green2:#e8f3ed;--gold:#c18b35;--red:#bd534b;--blue:#477a9b;--shadow:0 8px 28px rgba(28,48,39,.06);--radius:16px}
@@ -23,10 +24,314 @@
 @media(max-width:900px){.cloud-status{display:none}}
 @media(max-width:600px){.auth-card{padding:21px}.auth-actions .btn{flex:1;justify-content:center}.auth-card h1{font-size:21px}}
 
+
+/* Landing page LKS INVESTIMENTOS */
+#landingPage{display:block;min-height:100vh;background:#f7f8f6;color:#1d2925;position:relative;z-index:20;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+#landingPage *{box-sizing:border-box}
+#landingPage a{text-decoration:none}
+.lp-container{width:min(1160px,calc(100% - 56px));margin:0 auto}
+.lp-header{height:82px;background:rgba(255,255,255,.96);border-bottom:1px solid #e5ebe6;display:flex;align-items:center;position:sticky;top:0;z-index:50;backdrop-filter:blur(14px)}
+.lp-header-inner{width:min(1240px,calc(100% - 56px));margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.lp-brand{display:flex;align-items:center;gap:12px;min-width:230px;color:#172c26}
+.lp-brand img{width:62px;height:49px;object-fit:contain;background:#fff;border-radius:5px;flex-shrink:0}
+.lp-brand strong{display:block;font-size:13px;letter-spacing:.055em;font-weight:800}
+.lp-brand small{display:block;font-size:9px;letter-spacing:.12em;color:#748279;margin-top:4px;font-weight:650}
+.lp-nav{display:flex;align-items:center;gap:30px}
+.lp-nav a{font-size:12px;font-weight:650;color:#58675e;transition:color .2s}
+.lp-nav a:hover{color:#1d6b50}
+.lp-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:46px;padding:0 20px;border-radius:9px;border:1px solid transparent;font-size:12px;font-weight:750;letter-spacing:.01em;cursor:pointer;transition:transform .2s,background .2s,border-color .2s;white-space:nowrap}
+.lp-btn:hover{transform:translateY(-2px)}
+.lp-btn-outline{background:#fff;border-color:#cbd8cf;color:#244438}
+.lp-btn-outline:hover{border-color:#1d6b50;background:#f4f8f5}
+.lp-btn-primary{background:#c7984d;color:#172c26;box-shadow:0 10px 22px rgba(12,29,22,.16)}
+.lp-btn-primary:hover{background:#d6aa63}
+.lp-btn-ghost{color:#fff;border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.04)}
+.lp-btn-ghost:hover{background:rgba(255,255,255,.1)}
+.lp-hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 48%,rgba(57,105,78,.28),transparent 35%),linear-gradient(120deg,#142820 0%,#1d3b2e 55%,#152a23 100%);color:#f5f8f5;padding:82px 0 0}
+.lp-hero:before{content:"";position:absolute;inset:0;opacity:.11;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(90deg,transparent,black 45%,black)}
+.lp-hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:70px;padding-bottom:80px}
+.lp-kicker{display:flex;align-items:center;gap:10px;font-size:9px;letter-spacing:.18em;font-weight:800;color:#cda35f}
+.lp-kicker span{width:22px;height:1px;background:#cda35f;display:inline-block}
+.lp-hero h1{font-size:clamp(38px,4.1vw,58px);line-height:1.08;letter-spacing:-.055em;font-weight:750;margin:22px 0 20px;max-width:620px}
+.lp-hero h1 em{font-style:normal;color:#d8b77d}
+.lp-hero-text{font-size:14px;line-height:1.85;color:#c8d5cd;max-width:555px;margin:0}
+.lp-hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+.lp-hero-note{display:flex;align-items:center;gap:10px;color:#a9bdb0;font-size:10px;margin-top:25px;flex-wrap:wrap}
+.lp-hero-note i{width:3px;height:3px;border-radius:50%;background:#cda35f}
+.lp-check{width:17px;height:17px;display:inline-grid;place-items:center;border-radius:50%;background:rgba(205,163,95,.17);color:#e0bd80;font-weight:800}
+.lp-preview-wrap{position:relative;padding:10px 10px 24px}
+.lp-preview-glow{position:absolute;width:75%;height:75%;right:4%;top:10%;background:#c7974c;filter:blur(85px);opacity:.15;border-radius:50%}
+.lp-preview{position:relative;background:#f8faf8;color:#26362e;border:1px solid rgba(255,255,255,.42);border-radius:16px;padding:23px;box-shadow:0 26px 70px rgba(0,0,0,.28);transform:rotate(1deg)}
+.lp-preview-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:17px;border-bottom:1px solid #e6ece7}
+.lp-preview-overline{display:block;font-size:8px;letter-spacing:.15em;color:#75877c;font-weight:800;margin-bottom:5px}
+.lp-preview-top strong{font-size:15px}
+.lp-demo-tag{font-size:7px;letter-spacing:.1em;padding:6px 8px;border-radius:5px;background:#edf3ed;color:#577365;font-weight:800}
+.lp-preview-balance{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.lp-preview-balance span{display:block;color:#76847c;font-size:10px}
+.lp-preview-balance strong{display:block;font-size:26px;letter-spacing:-.05em;margin:3px 0}
+.lp-preview-balance small{font-size:9px;color:#95a199}
+.lp-preview-balance-icon{width:39px;height:39px;border-radius:12px;background:#e3f0e7;color:#1d6b50;display:grid;place-items:center;font-size:22px}
+.lp-preview-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lp-preview-metric{background:#fff;border:1px solid #e8ede9;border-radius:9px;padding:12px}
+.lp-preview-metric span{display:flex;align-items:center;gap:6px;color:#738078;font-size:9px}
+.lp-preview-metric strong{display:block;font-size:15px;margin-top:7px}
+.lp-dot{display:inline-block;width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.lp-dot-green{background:#2c7958}.lp-dot-gold{background:#c99a4f}
+.lp-chart-card{margin-top:13px;background:#fff;border:1px solid #e8ede9;border-radius:10px;padding:13px 13px 10px}
+.lp-chart-title{display:flex;align-items:center;justify-content:space-between;font-size:10px}
+.lp-chart-title span{font-size:8px;color:#9aa59e}
+.lp-bars{height:91px;display:flex;align-items:flex-end;justify-content:space-around;padding:11px 8px 0;border-bottom:1px solid #edf1ee}
+.lp-bar-group{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px}
+.lp-bar-pair{height:67px;display:flex;align-items:flex-end;gap:4px}
+.lp-bar-pair i{display:block;width:9px;min-height:7px;border-radius:3px 3px 0 0;background:#2e7959}
+.lp-bar-pair i+i{background:#c99a4f}
+.lp-bar-group small{font-size:8px;color:#829087}
+.lp-chart-legend{display:flex;align-items:center;gap:18px;margin-top:9px;font-size:8px;color:#78877e}
+.lp-chart-legend span{display:flex;align-items:center;gap:5px}
+.lp-preview-foot{display:flex;align-items:center;gap:7px;margin-top:12px;color:#849087;font-size:8px}
+.lp-preview-foot span{color:#2c7958;font-size:12px}
+.lp-float-card{position:absolute;bottom:0;left:-30px;display:flex;align-items:center;gap:10px;background:#fff;color:#263a30;padding:11px 15px;border-radius:10px;box-shadow:0 12px 35px rgba(0,0,0,.2);border:1px solid #e8ede9}
+.lp-float-icon{width:28px;height:28px;border-radius:8px;background:#f5eddf;color:#aa7c37;display:grid;place-items:center;font-size:18px}
+.lp-float-card small{display:block;color:#7d8b82;font-size:8px}.lp-float-card strong{display:block;font-size:10px;margin-top:2px}
+.lp-hero-bottom{position:relative;border-top:1px solid rgba(255,255,255,.12);padding:16px 0}
+.lp-hero-bottom .lp-container{display:flex;align-items:center;justify-content:center;gap:18px;color:#9db2a4;font-size:8px;letter-spacing:.18em;font-weight:800}
+.lp-hero-bottom b{color:#cda35f}
+.lp-section{padding:94px 0}
+.lp-section-heading{text-align:center;max-width:710px;margin:0 auto 43px}
+.lp-kicker-light{justify-content:center}
+.lp-section-heading h2,.lp-how h2,.lp-security h2{font-size:clamp(30px,3.2vw,42px);line-height:1.15;letter-spacing:-.045em;color:#1b3026;margin:18px 0 13px}
+.lp-section-heading h2 em{font-style:normal;color:#1d6b50}
+.lp-section-heading>p{font-size:13px;line-height:1.8;color:#6d7b72;margin:0}
+.lp-feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.lp-feature{position:relative;overflow:hidden;background:#fff;border:1px solid #e4ebe5;border-radius:12px;padding:24px 23px 26px;min-height:190px;box-shadow:0 8px 22px rgba(34,55,42,.035)}
+.lp-feature-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:10px;background:#eaf2eb;color:#1d6b50;font-size:19px;margin-bottom:17px}
+.lp-feature h3{font-size:14px;color:#26392e;margin:0 0 7px}
+.lp-feature p{font-size:11px;line-height:1.75;color:#77847b;margin:0;max-width:290px}
+.lp-feature-number{position:absolute;right:17px;top:14px;font-size:10px;color:#c7d2c9;font-weight:800;letter-spacing:.1em}
+.lp-how{padding:83px 0;background:#edf2ed}
+.lp-how-grid{display:grid;grid-template-columns:.93fr 1.07fr;gap:88px;align-items:center}
+.lp-how .lp-kicker-light{justify-content:flex-start}
+.lp-how h2{max-width:480px;margin:18px 0 14px}
+.lp-how-copy>p{max-width:440px;color:#6b7a70;font-size:13px;line-height:1.85;margin:0 0 24px}
+.lp-steps{display:grid;gap:13px}
+.lp-step{display:grid;grid-template-columns:47px 1fr;align-items:start;gap:17px;padding:19px 20px;background:#fff;border:1px solid #dfe8e0;border-radius:11px}
+.lp-step-no{width:40px;height:40px;border-radius:10px;background:#1d3c2d;color:#d8b77d;display:grid;place-items:center;font-size:11px;font-weight:800}
+.lp-step h3{font-size:13px;margin:1px 0 5px;color:#25382d}
+.lp-step p{font-size:11px;line-height:1.7;margin:0;color:#77847b}
+.lp-security{padding:90px 0;background:#172c26;color:#eef4ef}
+.lp-security-grid{display:grid;grid-template-columns:.72fr 1.28fr;gap:85px;align-items:center}
+.lp-security-mark{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:250px;border:1px solid rgba(255,255,255,.13);border-radius:15px;background:radial-gradient(circle at center,rgba(64,117,83,.34),rgba(255,255,255,.02) 70%)}
+.lp-shield{width:94px;height:94px;border-radius:30px 30px 38px 38px;background:#d9e9dd;color:#1b4d3d;display:grid;place-items:center;font-size:39px;font-weight:800;box-shadow:0 15px 40px rgba(0,0,0,.19)}
+.lp-security-mark>span{margin-top:20px;color:#a9beb2;font-size:9px;letter-spacing:.2em;font-weight:800}
+.lp-security .lp-kicker-light{justify-content:flex-start}
+.lp-security h2{color:#f1f6f2;max-width:610px;margin:18px 0 13px}
+.lp-security-copy>p{font-size:12px;line-height:1.85;color:#b8c9be;max-width:650px;margin:0}
+.lp-security-points{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:27px}
+.lp-security-points>div{border-top:1px solid rgba(255,255,255,.18);padding-top:12px}
+.lp-security-points b{display:block;color:#d6b67b;font-size:9px;margin-bottom:8px}
+.lp-security-points strong{display:block;color:#f1f6f2;font-size:10px}
+.lp-security-points small{display:block;color:#a9bdb0;font-size:9px;line-height:1.6;margin-top:5px}
+.lp-cta{padding:58px 0;background:#f7f8f6}
+.lp-cta-inner{display:flex;align-items:center;justify-content:space-between;gap:35px;padding:33px 39px;background:#e8efe8;border:1px solid #dbe5dc;border-radius:15px}
+.lp-cta .lp-kicker{justify-content:flex-start}
+.lp-cta h2{max-width:680px;color:#20372a;font-size:26px;line-height:1.2;letter-spacing:-.04em;margin:12px 0 7px}
+.lp-cta p{font-size:11px;color:#718078;margin:0}
+.lp-footer{background:#fff;border-top:1px solid #e6ece7;padding:24px 0}
+.lp-footer-inner{display:flex;align-items:center;justify-content:space-between;gap:25px}
+.lp-footer-brand{min-width:0}
+.lp-footer-brand img{width:47px;height:38px}
+.lp-footer-brand strong{font-size:11px}
+.lp-footer-brand small{font-size:8px}
+.lp-footer-copy{text-align:right;color:#7f8b83;font-size:9px;line-height:1.8}
+.lp-footer-copy small{font-size:8px}
+@media(max-width:900px){
+  .lp-hero-grid{grid-template-columns:1fr 1fr;gap:30px}
+  .lp-preview{padding:17px}
+  .lp-how-grid,.lp-security-grid{gap:42px}
+  .lp-feature-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:680px){
+  .lp-container,.lp-header-inner{width:calc(100% - 34px)}
+  .lp-header{height:auto;min-height:72px;padding:10px 0}
+  .lp-header-inner{gap:12px;flex-wrap:wrap}
+  .lp-brand{gap:8px;min-width:0;flex:1}
+  .lp-brand img{width:48px;height:39px}
+  .lp-brand strong{font-size:11px}
+  .lp-brand small{font-size:7px}
+  .lp-nav{order:3;width:100%;justify-content:center;gap:23px;padding-top:7px;border-top:1px solid #eef1ee}
+  .lp-nav a{font-size:10px}
+  .lp-header .lp-btn{min-height:37px;padding:0 11px;font-size:10px}
+  .lp-hero{padding-top:56px}
+  .lp-hero-grid{grid-template-columns:1fr;gap:36px;padding-bottom:62px}
+  .lp-hero h1{font-size:39px;max-width:530px}
+  .lp-hero-text{font-size:12px}
+  .lp-hero-actions{gap:9px}
+  .lp-hero-actions .lp-btn{min-height:43px;padding:0 13px;font-size:10px}
+  .lp-hero-note{font-size:9px;line-height:1.7}
+  .lp-preview-wrap{margin:0 13px 0 22px}
+  .lp-preview{transform:none}
+  .lp-float-card{left:-18px}
+  .lp-hero-bottom .lp-container{gap:8px;flex-wrap:wrap;font-size:7px;letter-spacing:.12em}
+  .lp-section{padding:67px 0}
+  .lp-section-heading{margin-bottom:28px}
+  .lp-section-heading h2,.lp-how h2,.lp-security h2{font-size:30px}
+  .lp-section-heading>p{font-size:11px}
+  .lp-feature-grid{grid-template-columns:1fr;gap:10px}
+  .lp-feature{min-height:0;padding:19px}
+  .lp-feature-icon{margin-bottom:12px}
+  .lp-how{padding:64px 0}
+  .lp-how-grid,.lp-security-grid{grid-template-columns:1fr;gap:30px}
+  .lp-how-copy>p{font-size:11px}
+  .lp-step{padding:15px;gap:12px}
+  .lp-security{padding:65px 0}
+  .lp-security-mark{min-height:175px}
+  .lp-shield{width:70px;height:70px;font-size:30px}
+  .lp-security-points{grid-template-columns:1fr;gap:16px}
+  .lp-security-points>div{display:grid;grid-template-columns:25px 1fr;gap:8px;padding-top:10px}
+  .lp-security-points b{margin:0}
+  .lp-cta{padding:42px 0}
+  .lp-cta-inner{padding:24px;display:block}
+  .lp-cta h2{font-size:22px}
+  .lp-cta .lp-btn{margin-top:20px;width:100%}
+  .lp-footer-inner{align-items:flex-start;flex-direction:column}
+  .lp-footer-copy{text-align:left}
+}
+
 </style>
 </head>
 <body>
-<div class="app">
+
+<div class="lp" id="landingPage">
+  <header class="lp-header">
+    <div class="lp-header-inner">
+      <a class="lp-brand" href="#inicio" aria-label="LKS Investimentos - início">
+        <img src="assets/lks-investimentos-logo-v2.svg?v=3" alt="Logo LKS Investimentos">
+        <span><strong>LKS INVESTIMENTOS</strong><small>GESTÃO FINANCEIRA E PATRIMONIAL</small></span>
+      </a>
+      <nav class="lp-nav" aria-label="Navegação da apresentação">
+        <a href="#recursos">Recursos</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#seguranca">Segurança</a>
+      </nav>
+      <button class="lp-btn lp-btn-outline" type="button" onclick="openPlatform()">Acessar plataforma <span aria-hidden="true">↗</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="lp-hero" id="inicio">
+      <div class="lp-container lp-hero-grid">
+        <div class="lp-hero-copy">
+          <div class="lp-kicker"><span></span> ORGANIZAÇÃO FINANCEIRA EM UM SÓ LUGAR</div>
+          <h1>Tenha clareza sobre seu dinheiro. <em>Controle seu patrimônio.</em></h1>
+          <p class="lp-hero-text">O LKS INVESTIMENTOS reúne suas receitas, despesas, orçamento, investimentos, patrimônio e metas em uma plataforma criada para ajudar você a acompanhar sua vida financeira com mais organização.</p>
+          <div class="lp-hero-actions">
+            <button class="lp-btn lp-btn-primary" type="button" onclick="openPlatform()">Acessar minha plataforma <span aria-hidden="true">→</span></button>
+            <a class="lp-btn lp-btn-ghost" href="#recursos">Conhecer os recursos</a>
+          </div>
+          <div class="lp-hero-note"><span class="lp-check">✓</span> Acesso individual por e-mail e senha <i></i> Organização financeira e patrimonial</div>
+        </div>
+
+        <div class="lp-preview-wrap" aria-label="Prévia ilustrativa do painel financeiro">
+          <div class="lp-preview-glow"></div>
+          <div class="lp-preview">
+            <div class="lp-preview-top">
+              <div><span class="lp-preview-overline">VISÃO GERAL</span><strong>Painel financeiro</strong></div>
+              <span class="lp-demo-tag">PRÉVIA ILUSTRATIVA</span>
+            </div>
+            <div class="lp-preview-balance">
+              <div><span>Saldo do mês</span><strong>R$ 8.420,00</strong><small>Exemplo de visualização</small></div>
+              <div class="lp-preview-balance-icon">↗</div>
+            </div>
+            <div class="lp-preview-two">
+              <div class="lp-preview-metric"><span><b class="lp-dot lp-dot-green"></b> Receitas</span><strong>R$ 12.600</strong></div>
+              <div class="lp-preview-metric"><span><b class="lp-dot lp-dot-gold"></b> Despesas</span><strong>R$ 4.180</strong></div>
+            </div>
+            <div class="lp-chart-card">
+              <div class="lp-chart-title"><strong>Movimentação mensal</strong><span>Exemplo</span></div>
+              <div class="lp-bars" aria-hidden="true">
+                <div class="lp-bar-group"><div class="lp-bar-pair"><i style="height:52%"></i><i style="height:30%"></i></div><small>Set</small></div>
+                <div class="lp-bar-group"><div class="lp-bar-pair"><i style="height:76%"></i><i style="height:39%"></i></div><small>Out</small></div>
+                <div class="lp-bar-group"><div class="lp-bar-pair"><i style="height:88%"></i><i style="height:46%"></i></div><small>Nov</small></div>
+                <div class="lp-bar-group"><div class="lp-bar-pair"><i style="height:65%"></i><i style="height:34%"></i></div><small>Dez</small></div>
+                <div class="lp-bar-group"><div class="lp-bar-pair"><i style="height:94%"></i><i style="height:43%"></i></div><small>Jan</small></div>
+              </div>
+              <div class="lp-chart-legend"><span><i class="lp-dot lp-dot-green"></i> Entradas</span><span><i class="lp-dot lp-dot-gold"></i> Saídas</span></div>
+            </div>
+            <div class="lp-preview-foot"><span>✓</span> Dados demonstrativos. Sua conta exibirá seus próprios registros.</div>
+          </div>
+          <div class="lp-float-card"><span class="lp-float-icon">◎</span><span><small>Objetivos financeiros</small><strong>Metas acompanhadas</strong></span></div>
+        </div>
+      </div>
+      <div class="lp-hero-bottom"><div class="lp-container"><span>PLANEJAMENTO</span><b>•</b><span>ACOMPANHAMENTO</span><b>•</b><span>VISÃO PATRIMONIAL</span></div></div>
+    </section>
+
+    <section class="lp-section lp-intro" id="recursos">
+      <div class="lp-container">
+        <div class="lp-section-heading">
+          <div class="lp-kicker lp-kicker-light"><span></span> UMA VISÃO MAIS COMPLETA</div>
+          <h2>Suas finanças não são partes isoladas.<br><em>Veja tudo de forma integrada.</em></h2>
+          <p>Centralize os principais registros da sua vida financeira e acompanhe como cada decisão interfere no seu orçamento e no seu patrimônio.</p>
+        </div>
+        <div class="lp-feature-grid">
+          <article class="lp-feature"><div class="lp-feature-icon">↕</div><h3>Receitas e despesas</h3><p>Registre entradas, gastos e transferências. Consulte seus lançamentos por período e categoria.</p><span class="lp-feature-number">01</span></article>
+          <article class="lp-feature"><div class="lp-feature-icon">▤</div><h3>Orçamento</h3><p>Organize limites, despesas essenciais e categorias para acompanhar o uso do seu dinheiro.</p><span class="lp-feature-number">02</span></article>
+          <article class="lp-feature"><div class="lp-feature-icon">↗</div><h3>Investimentos</h3><p>Registre seus investimentos e acompanhe os valores cadastrados na sua carteira.</p><span class="lp-feature-number">03</span></article>
+          <article class="lp-feature"><div class="lp-feature-icon">⌂</div><h3>Patrimônio e dívidas</h3><p>Reúna bens, obrigações e evolução patrimonial em uma visão organizada.</p><span class="lp-feature-number">04</span></article>
+          <article class="lp-feature"><div class="lp-feature-icon">◎</div><h3>Metas financeiras</h3><p>Defina objetivos, acompanhe o progresso e mantenha suas prioridades visíveis.</p><span class="lp-feature-number">05</span></article>
+          <article class="lp-feature"><div class="lp-feature-icon">▥</div><h3>Relatórios</h3><p>Consulte resumos e indicadores para entender melhor suas movimentações e resultados.</p><span class="lp-feature-number">06</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-how" id="como-funciona">
+      <div class="lp-container lp-how-grid">
+        <div class="lp-how-copy">
+          <div class="lp-kicker lp-kicker-light"><span></span> SIMPLES NA ROTINA</div>
+          <h2>Organização que começa no registro e evolui com o acompanhamento.</h2>
+          <p>O sistema foi estruturado para transformar informações dispersas em registros que você consegue consultar, revisar e atualizar.</p>
+          <button class="lp-btn lp-btn-primary" type="button" onclick="openPlatform()">Entrar na plataforma <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="lp-steps">
+          <article class="lp-step"><div class="lp-step-no">01</div><div><h3>Crie seu acesso</h3><p>Entre com seu e-mail e senha ou faça seu cadastro individual.</p></div></article>
+          <article class="lp-step"><div class="lp-step-no">02</div><div><h3>Registre suas informações</h3><p>Cadastre receitas, despesas, investimentos, bens, dívidas e objetivos.</p></div></article>
+          <article class="lp-step"><div class="lp-step-no">03</div><div><h3>Acompanhe sua evolução</h3><p>Consulte o painel, revise seu orçamento e atualize seus registros periodicamente.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-security" id="seguranca">
+      <div class="lp-container lp-security-grid">
+        <div class="lp-security-mark" aria-hidden="true"><div class="lp-shield">✓</div><span>ACESSO INDIVIDUAL</span></div>
+        <div class="lp-security-copy">
+          <div class="lp-kicker lp-kicker-light"><span></span> PRIVACIDADE E CONTROLE</div>
+          <h2>Seus registros financeiros pertencem à sua conta.</h2>
+          <p>O acesso é feito por autenticação individual. A estrutura do banco de dados separa os registros pelo usuário autenticado e aplica políticas de acesso por conta.</p>
+          <div class="lp-security-points">
+            <div><b>01</b><span><strong>Conta individual</strong><small>Cadastro e entrada por e-mail e senha.</small></span></div>
+            <div><b>02</b><span><strong>Dados separados por usuário</strong><small>As consultas são limitadas aos registros da própria conta.</small></span></div>
+            <div><b>03</b><span><strong>Dispositivo reconhecido</strong><small>O sistema registra um identificador do perfil de navegador utilizado.</small></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-cta">
+      <div class="lp-container lp-cta-inner">
+        <div><div class="lp-kicker"><span></span> LKS INVESTIMENTOS</div><h2>Uma visão organizada é o primeiro passo para decisões melhores.</h2><p>Entre na plataforma e comece a estruturar suas informações financeiras.</p></div>
+        <button class="lp-btn lp-btn-primary" type="button" onclick="openPlatform()">Acessar plataforma <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lp-footer">
+    <div class="lp-container lp-footer-inner">
+      <a class="lp-brand lp-footer-brand" href="#inicio"><img src="assets/lks-investimentos-logo-v2.svg?v=3" alt=""><span><strong>LKS INVESTIMENTOS</strong><small>GESTÃO FINANCEIRA E PATRIMONIAL</small></span></a>
+      <div class="lp-footer-copy">© 2026 LKS INVESTIMENTOS. Todos os direitos reservados.<br><small>Ferramenta de organização e acompanhamento financeiro. Não constitui recomendação de investimento.</small></div>
+    </div>
+  </footer>
+</div>
+
+<div class="app" id="financialApp" style="display:none">
 <aside class="sidebar">
   <div class="brand"><img class="brand-logo" src="assets/lks-investimentos-mark.svg?v=2" alt="Logo LKS Investimentos"><div><strong>LKS INVESTIMENTOS</strong><small>Gestão financeira e patrimonial</small></div></div>
   <div class="nav-label">Visão geral</div>
@@ -118,7 +423,7 @@
 </main>
 </div>
 
-<div class="auth-gate show" id="authGate" aria-modal="true" role="dialog" aria-labelledby="authTitle">
+<div class="auth-gate" id="authGate" aria-modal="true" role="dialog" aria-labelledby="authTitle">
   <div class="auth-card">
     <div class="auth-brand"><img class="auth-brand-logo" src="assets/lks-investimentos-mark.svg?v=2" alt="Logo LKS Investimentos"><div><strong>LKS INVESTIMENTOS</strong><small style="display:block;color:#7b8981;font-size:9px;letter-spacing:.12em;margin-top:2px">GESTÃO FINANCEIRA E PATRIMONIAL</small></div></div>
     <div id="cloudSetupBox">
@@ -208,6 +513,20 @@ function hasMeaningfulLocalData(d=data){return ['transactions','investments','as
 function normalizeFinancialData(incoming){const base=freshData();if(!incoming||typeof incoming!=='object'||Array.isArray(incoming))return base;return {...base,...incoming,settings:{...base.settings,...(incoming.settings||{})},transactions:Array.isArray(incoming.transactions)?incoming.transactions:[],investments:Array.isArray(incoming.investments)?incoming.investments:[],assets:Array.isArray(incoming.assets)?incoming.assets:[],liabilities:Array.isArray(incoming.liabilities)?incoming.liabilities:[],goals:Array.isArray(incoming.goals)?incoming.goals:[],budgets:Array.isArray(incoming.budgets)?incoming.budgets:base.budgets,snapshots:Array.isArray(incoming.snapshots)?incoming.snapshots:[]}}
 function readCloudConfig(){try{return JSON.parse(localStorage.getItem(CLOUD_CONFIG_KEY)||'null')}catch{return null}}
 function cloudStatus(text,state=''){const label=$('cloudStatusText'),dot=$('cloudDot');if(label)label.textContent=text;if(dot)dot.className='cloud-dot'+(state?' '+state:'');const badge=$('cloudSettingsBadge');if(badge){badge.textContent=text;badge.className='tag'+(state==='online'?' green':state==='error'?' red':'')}const detail=$('cloudSettingsText');if(detail)detail.textContent=cloudUser?`Conectado como ${cloudUser.email||'usuário autenticado'}. Alterações são salvas na nuvem e mantidas também neste navegador.`:cloudLocalMode?'Modo local ativo: os dados ficam somente neste navegador.':cloudConfig?'Projeto configurado, mas nenhuma conta está conectada. Entre para sincronizar.':'Os dados estão sendo mantidos neste navegador. Configure um projeto Supabase para habilitar autenticação e sincronização entre dispositivos.';if($('cloudSyncButton'))$('cloudSyncButton').disabled=!cloudUser;if($('cloudUploadButton'))$('cloudUploadButton').disabled=!cloudUser;if($('cloudSignOutButton'))$('cloudSignOutButton').disabled=!cloudUser;if($('loadDevicesButton'))$('loadDevicesButton').disabled=!cloudUser}
+function showFinancialApp(){
+  $('landingPage').style.display='none';
+  $('financialApp').style.display='block';
+}
+function showLandingPage(){
+  $('authGate').classList.remove('show');
+  $('financialApp').style.display='none';
+  $('landingPage').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function openPlatform(){
+  showFinancialApp();
+  showCloudGate(false);
+}
 function showCloudGate(setup=false){
   $('authGate').classList.add('show');
   $('cloudSetupBox').style.display=setup||!cloudConfig?'block':'none';
@@ -234,6 +553,7 @@ function showForgotPassword(){
   setAuthMode('forgot');
 }
 function showPasswordRecoveryBox(){
+  showFinancialApp();
   $('cloudSetupBox').style.display='none';$('cloudLoginBox').style.display='block';
   $('authLoginPanel').style.display='none';$('authSignupPanel').style.display='none';$('authForgotPanel').style.display='none';
   $('passwordRecoveryBox').style.display='block';
@@ -326,6 +646,7 @@ async function loadUserDevices(){
 }
 async function replaceCloudSnapshot(userId,snapshot){const {data:saved,error}=await cloudClient.from('user_financial_data').upsert({user_id:userId,data:snapshot},{onConflict:'user_id'}).select('updated_at').single();if(error)throw error;cloudVersion=saved.updated_at;cloudConflict=false;return saved}
 async function activateCloudUser(user){
+  showFinancialApp();
   if(!user?.id)return;
   if(cloudLoadedUserId===user.id||cloudActivatingUserId===user.id)return;
   cloudActivatingUserId=user.id;
@@ -382,13 +703,13 @@ async function signOutCloud(){
   try{
     await flushCloudSave();await cloudClient.auth.signOut();
     cloudUser=null;cloudLoadedUserId=null;cloudVersion=null;cloudConflict=false;
-    STORAGE_KEY=BASE_STORAGE_KEY;data=loadData();renderAll();cloudStatus('Desconectado');showCloudGate(false);
+    STORAGE_KEY=BASE_STORAGE_KEY;data=loadData();renderAll();cloudStatus('Desconectado');showLandingPage();
   }catch(e){alert('Não foi possível concluir a saída: '+(e.message||'erro desconhecido'))}
 }
 async function initCloud(){
   const embedded=DEFAULT_SUPABASE_URL&&DEFAULT_SUPABASE_PUBLISHABLE_KEY?{url:DEFAULT_SUPABASE_URL,key:DEFAULT_SUPABASE_PUBLISHABLE_KEY}:null;
   cloudConfig=embedded||readCloudConfig();
-  if(!cloudConfig){cloudStatus('Configuração pendente');showCloudGate(true);return}
+  if(!cloudConfig){showFinancialApp();cloudStatus('Configuração pendente');showCloudGate(true);return}
   try{
     localStorage.setItem(CLOUD_CONFIG_KEY,JSON.stringify(cloudConfig));
     initCloudClient(cloudConfig);
@@ -399,18 +720,18 @@ async function initCloud(){
     const recoveryLink=window.location.hash.includes('type=recovery');
     if(recoveryLink){
       cloudUser=null;cloudStatus('Recuperação de senha');showPasswordRecoveryBox();
-    }else if(sessionData.session)await activateCloudUser(sessionData.session.user);
-    else{STORAGE_KEY=BASE_STORAGE_KEY;data=loadData();cloudStatus('Aguardando login');showCloudGate(false)}
+    }else if(sessionData.session){showFinancialApp();await activateCloudUser(sessionData.session.user)}
+    else{STORAGE_KEY=BASE_STORAGE_KEY;data=loadData();cloudStatus('Aguardando login')}
     cloudClient.auth.onAuthStateChange((event,session)=>{
       setTimeout(()=>{
         if(event==='PASSWORD_RECOVERY'){showPasswordRecoveryBox();return}
         if(event==='SIGNED_OUT'){
           cloudUser=null;cloudLoadedUserId=null;cloudVersion=null;cloudConflict=false;
-          STORAGE_KEY=BASE_STORAGE_KEY;data=loadData();showCloudGate(false);cloudStatus('Desconectado');
+          STORAGE_KEY=BASE_STORAGE_KEY;data=loadData();showLandingPage();cloudStatus('Desconectado');
         }else if(session&&cloudLoadedUserId!==session.user.id&&cloudActivatingUserId!==session.user.id){activateCloudUser(session.user)}
       },0)
     });
-  }catch(e){cloudStatus('Configuração inválida','error');showCloudGate(true);showAuthMessage('Falha ao iniciar a conexão: '+(e.message||'verifique URL, chave e estrutura SQL.'),'error')}
+  }catch(e){showFinancialApp();cloudStatus('Configuração inválida','error');showCloudGate(true);showAuthMessage('Falha ao iniciar a conexão: '+(e.message||'verifique URL, chave e estrutura SQL.'),'error')}
 }
 function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(data));renderAll();if(cloudUser)scheduleCloudSave()}
 function sum(arr,fn){return arr.reduce((a,x)=>a+Number(fn(x)||0),0)}
