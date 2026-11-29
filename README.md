@@ -1,38 +1,54 @@
 # Planejamento Financeiro Pessoal
 
-Aplicação web em português para gestão de receitas, despesas, orçamento, investimentos, patrimônio, dívidas, reserva de emergência, metas e relatórios.
+Aplicação web para gestão de receitas, despesas, orçamento, investimentos, patrimônio, dívidas, reserva de emergência, metas e relatórios.
 
-## Acesso público
+## URLs e infraestrutura
 
-Endereço esperado do site:
-`https://giulianoguilhermelunkes-oss.github.io/planejamento-financeiro-pessoal/`
+- Site: https://giulianoguilhermelunkes-oss.github.io/planejamento-financeiro-pessoal/
+- Repositório: https://github.com/giulianoguilhermelunkes-oss/planejamento-financeiro-pessoal
+- Supabase Project Ref: `vucbssdoyjhyquofuahm`
+- Região Supabase: `sa-east-1` (São Paulo)
+- Projeto criado com custo cotado de US$ 0,00/mês, sem contratação de plano pago.
+- O HTML contém somente a chave publicável do Supabase; nenhuma chave `secret` ou `service_role` é distribuída.
 
-O repositório e o código já estão publicados. Para liberar a hospedagem pública, faça a ativação única do GitHub Pages:
+## Banco de dados e isolamento
 
-1. Abra **Settings → Pages** neste repositório.
-2. Em **Build and deployment → Source**, selecione **GitHub Actions**.
-3. Abra **Actions → Deploy to GitHub Pages** e clique em **Run workflow** na branch `main` (ou faça um novo commit).
-4. Aguarde o workflow terminar com status **Success**. O link público aparecerá na tela **Settings → Pages**.
+O schema está em `supabase_setup_planejamento_financeiro.sql` e já foi aplicado ao projeto:
+- `public.user_financial_data`: um documento financeiro JSONB por usuário autenticado;
+- `public.user_devices`: identificadores de perfis de navegador/dispositivo por usuário.
 
-O workflow está salvo em `.github/workflows/deploy.yml` e fará novas publicações automaticamente a cada atualização da branch `main`.
+As duas tabelas têm RLS ativo e políticas baseadas em `auth.uid()`. A tabela de dispositivos armazena um ID aleatório gerado no perfil do navegador, nome aproximado de navegador/sistema operacional, user-agent e data do último acesso. Não é uma identificação física garantida e não coleta localização.
 
-## Configurar o Supabase
+## Autenticação
 
-1. Crie um projeto em https://supabase.com/.
-2. No SQL Editor do projeto, execute `supabase_setup_planejamento_financeiro.sql`.
-3. Em Authentication → Providers, habilite Email.
-4. Abra a aplicação, escolha **Configurar conexão / entrar** e informe Project URL e chave publishable (ou a chave legada anon).
-5. Em Authentication → URL Configuration, cadastre o endereço público acima como Site URL e Redirect URL.
+- Cadastro e login por e-mail e senha via Supabase Auth.
+- Senhas nunca são armazenadas no HTML nem nas tabelas da aplicação.
+- Recuperação de senha via `resetPasswordForEmail` e atualização via `updateUser`.
+- Os dados locais são separados por ID autenticado, evitando misturar perfis na mesma instalação do navegador.
 
-## Segurança dos dados
+### Configuração necessária no Dashboard
 
-- O repositório e o código do site são públicos.
-- Os registros financeiros não devem ser incluídos no repositório.
-- A aplicação usa autenticação Supabase e a tabela aplica Row Level Security (RLS) por usuário.
-- Use no navegador somente a chave publishable (ou anon). Nunca insira chaves `secret` ou `service_role` no HTML.
-- Não desative RLS.
-- Baixe backups JSON periodicamente e mantenha-os em local seguro.
+No Supabase, abra **Authentication → URL Configuration** e configure:
 
-## Utilização e limitações
+- **Site URL:** `https://giulianoguilhermelunkes-oss.github.io/planejamento-financeiro-pessoal/`
+- **Additional Redirect URLs:** adicione o mesmo endereço acima.
 
-A aplicação não importa extratos bancários automaticamente e não consulta cotações em tempo real. Valores de investimentos, bens, dívidas e rendimentos devem ser atualizados pelo usuário. Separe os registros da pessoa física dos controles financeiros de empresas.
+Confirme também em **Authentication → Providers → Email** que o provedor de e-mail está habilitado e que as confirmações de e-mail estão ativadas.
+
+### Limitação de envio de e-mails no Free
+
+O SMTP padrão do Supabase é destinado a desenvolvimento: envia somente para endereços de e-mail autorizados da equipe do projeto e possui limites restritos. Para permitir confirmação e recuperação de senha para qualquer Gmail, será necessário configurar SMTP externo. Não há SMTP externo contratado neste projeto. Não contrate serviços nem faça upgrade sem autorização expressa do proprietário.
+
+## Publicação
+
+O GitHub Actions publica o site quando há commits na branch `main`. Workflow: `.github/workflows/deploy.yml`.
+
+## Segurança e operação
+
+- Repositório público contém código e configuração pública, nunca dados financeiros pessoais.
+- Nunca adicione chaves `secret` ou `service_role` ao HTML ou ao GitHub.
+- Mantenha RLS habilitado; não compartilhe dados entre usuários no cliente.
+- Faça backups JSON regulares. O plano gratuito não fornece backups gerenciados para download.
+- Projetos Free podem ser pausados quando há baixa atividade; pode ser necessário restaurá-los no Dashboard.
+- Não use o mesmo banco para finanças pessoais e movimentações de empresas ou fazendas.
+
