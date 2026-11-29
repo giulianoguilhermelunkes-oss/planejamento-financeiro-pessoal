@@ -963,7 +963,10 @@ async function activateCloudUser(user){
     try{await registerCurrentDevice(user)}catch(deviceError){console.warn('Não foi possível registrar o dispositivo:',deviceError)}
     hideCloudGate();cloudStatus('Nuvem sincronizada','online');renderAll();loadUserDevices();
   }catch(e){
-    cloudUser=null;cloudLoadedUserId=null;cloudVersion=null;STORAGE_KEY=BASE_STORAGE_KEY;data=loadData();
+    cloudUser=null;cloudLoadedUserId=null;cloudVersion=null;currentUserIsAdmin=false;
+    if($('adminRoleBadge'))$('adminRoleBadge').style.display='none';
+    if($('adminAccessPanel'))$('adminAccessPanel').style.display='none';
+    STORAGE_KEY=BASE_STORAGE_KEY;data=loadData();
     cloudStatus('Erro na conexão','error');showCloudGate(false);
     showAuthMessage('Não foi possível carregar a conta. Confirme se o SQL foi executado e se as tabelas estão acessíveis: '+(e.message||'erro desconhecido'),'error');
   }finally{cloudActivatingUserId=null}
@@ -978,7 +981,9 @@ async function signOutCloud(){
   if(!confirm('Salvar as alterações pendentes e sair da conta? O cache desta conta será mantido isolado neste navegador.'))return;
   try{
     await flushCloudSave();await cloudClient.auth.signOut();
-    cloudUser=null;cloudLoadedUserId=null;cloudVersion=null;cloudConflict=false;currentUserIsAdmin=false;
+    cloudUser=null;cloudLoadedUserId=null;cloudVersion=null;cloudConflict=false;currentUserIsAdmin=false;pendingCloudSessionUser=null;
+    if($('adminRoleBadge'))$('adminRoleBadge').style.display='none';
+    if($('adminAccessPanel'))$('adminAccessPanel').style.display='none';
     STORAGE_KEY=BASE_STORAGE_KEY;data=loadData();renderAll();cloudStatus('Desconectado');showLandingPage();
   }catch(e){alert('Não foi possível concluir a saída: '+(e.message||'erro desconhecido'))}
 }
