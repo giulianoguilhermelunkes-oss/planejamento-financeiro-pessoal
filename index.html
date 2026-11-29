@@ -197,11 +197,67 @@
   .lp-footer-copy{text-align:left}
 }
 
+
+/* Legal information and accessible cookie consent */
+.lp-legal{padding:82px 0 70px;background:#f0f4f0;border-top:1px solid #dfe8e0}
+.lp-legal-heading{max-width:720px;margin:0 auto 30px;text-align:center}
+.lp-legal-heading .lp-kicker{justify-content:center}
+.lp-legal-heading h2{font-size:clamp(29px,3vw,38px);line-height:1.15;letter-spacing:-.045em;margin:16px 0 10px;color:#20372b}
+.lp-legal-heading>p{font-size:12px;line-height:1.8;color:#6c7b71;margin:0}
+.lp-legal-alert{max-width:930px;margin:0 auto 17px;padding:15px 17px;border:1px solid #e5d4a9;border-radius:10px;background:#fff8e9;color:#705a2d}
+.lp-legal-alert strong{font-size:12px}.lp-legal-alert p{font-size:10px;line-height:1.7;margin:5px 0 0}
+.lp-legal-list{max-width:930px;margin:0 auto;display:grid;gap:9px}
+.lp-legal-item{background:#fff;border:1px solid #dfe7e0;border-radius:11px;overflow:hidden;box-shadow:0 4px 15px rgba(30,55,38,.025)}
+.lp-legal-item>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:34px 1fr 24px;align-items:center;gap:12px;padding:17px 19px;color:#253b2e}
+.lp-legal-item>summary::-webkit-details-marker{display:none}
+.lp-legal-index{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:#e9f1ea;color:#286448;font-size:10px;font-weight:800}
+.lp-legal-title{font-size:12px;font-weight:750}
+.lp-legal-plus{font-size:19px;color:#678071;text-align:center;transition:transform .2s}
+.lp-legal-item[open] .lp-legal-plus{transform:rotate(45deg)}
+.lp-legal-body{border-top:1px solid #edf1ed;padding:17px 23px 21px 65px;color:#5c6a61;font-size:10px;line-height:1.85}
+.lp-legal-body p{margin:0 0 11px}.lp-legal-body h3{font-size:11px;color:#2b4837;margin:15px 0 5px}
+.lp-legal-body ul{padding-left:17px;margin:0 0 12px}.lp-legal-body li{padding-left:3px;margin:0 0 6px}
+.lp-legal-body a{color:#1b6a4b;text-decoration:underline;text-underline-offset:2px}
+.lp-legal-data{padding:11px 13px;border-radius:8px;background:#f6f8f6;border:1px solid #e8eee9;margin:7px 0 12px}
+.lp-legal-data p{margin:0 0 4px}.lp-legal-data p:last-child{margin:0}
+.lp-legal-bottom{max-width:930px;margin:14px auto 0;display:flex;align-items:center;justify-content:space-between;gap:15px;color:#78857d;font-size:9px}
+.lp-legal-bottom .lp-btn{min-height:36px;padding:0 13px;font-size:10px}
+.lp-cookie-banner{position:fixed;z-index:2000;left:20px;right:20px;bottom:18px;margin:auto;width:min(900px,calc(100% - 40px));display:none;background:#fff;color:#26372d;border:1px solid #d7e1d9;border-radius:14px;box-shadow:0 18px 70px rgba(12,27,19,.24);padding:18px 20px}
+.lp-cookie-banner.show{display:block}
+.lp-cookie-inner{display:flex;align-items:flex-start;justify-content:space-between;gap:24px}
+.lp-cookie-copy{max-width:550px}.lp-cookie-copy strong{font-size:13px;color:#20382a}
+.lp-cookie-copy p{font-size:10px;line-height:1.7;color:#6e7d72;margin:5px 0 0}
+.lp-cookie-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.lp-cookie-actions button{min-height:36px;padding:0 12px;border:1px solid #d5dfd7;border-radius:8px;background:#fff;color:#355143;font-size:10px;font-weight:750;cursor:pointer}
+.lp-cookie-actions button.primary{background:#1d6b50;border-color:#1d6b50;color:#fff}
+.lp-cookie-actions button:hover{border-color:#1d6b50}
+.lp-cookie-settings{display:none;border-top:1px solid #e8eee9;margin-top:13px;padding-top:13px}
+.lp-cookie-settings.show{display:block}
+.lp-cookie-options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.lp-cookie-option{display:flex;align-items:flex-start;gap:8px;background:#f7f9f7;border:1px solid #e7ece8;border-radius:8px;padding:9px;font-size:9px;line-height:1.5;color:#58685e}
+.lp-cookie-option input{margin-top:2px;accent-color:#1d6b50}
+.lp-cookie-option strong{display:block;color:#30483a;font-size:10px}
+.lp-cookie-settings-note{font-size:9px;color:#7a877e;margin:9px 0 0;line-height:1.6}
+.lp-skip-link{position:absolute;left:12px;top:-60px;z-index:3000;background:#fff;color:#183c2b;border:2px solid #1d6b50;border-radius:6px;padding:9px 12px;font-size:12px}
+.lp-skip-link:focus{top:12px}
+#landingPage a:focus-visible,#landingPage button:focus-visible,#landingPage summary:focus-visible,#cookieBanner button:focus-visible,#cookieBanner input:focus-visible{outline:3px solid #c7984d;outline-offset:3px}
+.lp-footer-cookie{border:0;background:none;padding:0;margin-top:5px;color:#1d6b50;text-decoration:underline;text-underline-offset:2px;font:inherit;font-size:9px;cursor:pointer}
+@media(max-width:760px){
+ .lp-legal{padding:62px 0 50px}.lp-legal-item>summary{padding:14px;grid-template-columns:30px 1fr 20px;gap:9px}
+ .lp-legal-title{font-size:11px}.lp-legal-body{padding:14px 15px 17px;font-size:10px}
+ .lp-legal-bottom{align-items:flex-start;flex-direction:column}.lp-legal-bottom .lp-btn{width:100%}
+ .lp-cookie-banner{left:10px;right:10px;bottom:10px;width:calc(100% - 20px);padding:15px}
+ .lp-cookie-inner{display:block}.lp-cookie-actions{justify-content:flex-start;margin-top:13px}.lp-cookie-actions button{flex:1}
+ .lp-cookie-options{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){#landingPage *,#cookieBanner *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
 </style>
 </head>
 <body>
 
 <div class="lp" id="landingPage">
+  <a class="lp-skip-link" href="#lp-main-content">Pular para o conteúdo principal</a>
   <header class="lp-header">
     <div class="lp-header-inner">
       <a class="lp-brand" href="#inicio" aria-label="LKS Investimentos - início">
@@ -217,7 +273,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="lp-main-content">
     <section class="lp-hero" id="inicio">
       <div class="lp-container lp-hero-grid">
         <div class="lp-hero-copy">
@@ -323,12 +379,167 @@
     </section>
   </main>
 
+
+    <section class="lp-legal" id="informacoes-legais">
+      <div class="lp-container">
+        <div class="lp-legal-heading">
+          <div class="lp-kicker lp-kicker-light"><span></span> TRANSPARÊNCIA E RESPONSABILIDADE</div>
+          <h2>Informações legais e políticas</h2>
+          <p>Consulte as regras de utilização, o tratamento de dados e os direitos relacionados à plataforma LKS INVESTIMENTOS.</p>
+        </div>
+        <div class="lp-legal-alert" role="note">
+          <strong>Identificação do responsável ainda precisa ser preenchida</strong>
+          <p>Razão social/nome, CPF/CNPJ, endereço e contatos oficiais não foram informados. Os campos abaixo estão marcados como pendentes. Esta página não deve ser considerada documentação final enquanto esses dados não forem completados e revisados.</p>
+        </div>
+        <div class="lp-legal-list">
+          <details class="lp-legal-item">
+            <summary><span class="lp-legal-index">01</span><span class="lp-legal-title">Política de Privacidade e Proteção de Dados (LGPD)</span><span class="lp-legal-plus" aria-hidden="true">+</span></summary>
+            <div class="lp-legal-body">
+              <p><strong>Última atualização: 29 de novembro de 2026.</strong></p>
+              <h3>Controlador e canal de privacidade</h3>
+              <div class="lp-legal-data">
+                <p><strong>Nome ou razão social:</strong> [PREENCHER]</p>
+                <p><strong>CPF ou CNPJ:</strong> [PREENCHER]</p>
+                <p><strong>Endereço físico completo:</strong> [PREENCHER]</p>
+                <p><strong>Contato geral (e-mail/telefone):</strong> [PREENCHER]</p>
+                <p><strong>Encarregado de dados (DPO), quando aplicável:</strong> [NOME E CONTATO A PREENCHER]</p>
+                <p><strong>Canal para solicitações de privacidade:</strong> [E-MAIL OU FORMULÁRIO A PREENCHER]</p>
+              </div>
+              <h3>Dados tratados e finalidades</h3>
+              <ul>
+                <li><strong>E-mail:</strong> utilizado para cadastro, autenticação e recuperação de senha. O formulário atual não solicita nome completo.</li>
+                <li><strong>Senha:</strong> processada pelo Supabase Auth; não é gravada no documento financeiro mantido pela aplicação.</li>
+                <li><strong>Dados financeiros cadastrados:</strong> receitas, despesas, transferências, investimentos, bens, dívidas, orçamento, metas, snapshots e configurações. São usados para disponibilizar o painel e suas funções.</li>
+                <li><strong>Dados do navegador/dispositivo:</strong> identificador aleatório criado no perfil do navegador, rótulo aproximado de navegador/sistema operacional, user-agent e datas do primeiro e último acesso. Esse identificador não identifica de forma garantida o hardware e não coleta localização.</li>
+                <li><strong>IP:</strong> o código da aplicação não lê nem grava diretamente o endereço IP em suas tabelas. Provedores de hospedagem, autenticação e infraestrutura podem processar IP e metadados de conexão em seus registros técnicos e de segurança, conforme suas políticas e obrigações.</li>
+              </ul>
+              <h3>Armazenamento e compartilhamento</h3>
+              <p>O site está hospedado no GitHub Pages. A autenticação e o banco de dados utilizam Supabase, com o projeto configurado na região de São Paulo (Brasil). A biblioteca Supabase JS é carregada por uma CDN (jsDelivr). Esses fornecedores processam dados técnicos necessários à prestação de seus serviços, de acordo com seus termos e políticas. Esta versão não integra Google Analytics, Meta Pixel ou ferramentas de publicidade comportamental.</p>
+              <p>A aplicação também utiliza o armazenamento local do navegador para sessão, dados locais/cache da conta e preferências. Em dispositivos compartilhados, encerre a sessão e proteja o perfil do navegador.</p>
+              <h3>Bases legais, conservação e direitos</h3>
+              <p>Dados necessários à conta e às funcionalidades podem ser tratados para execução de contrato ou procedimentos preliminares, quando cabível. Dados de segurança podem ser tratados para cumprimento de obrigação legal ou exercício regular de direitos e, quando apropriado, legítimo interesse após avaliação. Tecnologias opcionais de rastreamento dependerão de informação adequada e da base legal aplicável, inclusive consentimento quando necessário.</p>
+              <p>Os dados serão mantidos enquanto necessários à prestação do serviço e às finalidades informadas, ou pelos prazos legais aplicáveis. O titular pode solicitar confirmação, acesso, correção, portabilidade nos termos da regulamentação, bloqueio, anonimização ou eliminação, quando cabível, por meio do canal de privacidade acima. A exclusão pode estar sujeita a retenções legais ou necessárias ao exercício regular de direitos.</p>
+              <p>O art. 15 do Marco Civil da Internet prevê guarda sigilosa por seis meses dos registros de acesso à aplicação para provedores que atendam aos requisitos descritos nesse dispositivo. Esta regra não significa que o código do LKS INVESTIMENTOS capture diretamente o IP nem que o operador tenha acesso a todos os logs internos dos fornecedores.</p>
+              <p>Referências: <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Lei nº 13.709/2018 (LGPD)</a>, <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm" target="_blank" rel="noopener noreferrer">Lei nº 12.965/2014 (Marco Civil da Internet)</a> e <a href="https://www.gov.br/anpd/" target="_blank" rel="noopener noreferrer">ANPD</a>.</p>
+              <p><strong>Encarregado:</strong> a LGPD prevê a indicação de encarregado, mas a regulamentação da ANPD dispensa determinados agentes de pequeno porte, que ainda devem manter canal de comunicação com o titular. O enquadramento do responsável deverá ser verificado antes da publicação definitiva.</p>
+            </div>
+          </details>
+
+          <details class="lp-legal-item">
+            <summary><span class="lp-legal-index">02</span><span class="lp-legal-title">Termos de Uso</span><span class="lp-legal-plus" aria-hidden="true">+</span></summary>
+            <div class="lp-legal-body">
+              <p><strong>Última atualização: 29 de novembro de 2026.</strong> Ao utilizar a plataforma, o usuário concorda em respeitar estes termos e a legislação aplicável.</p>
+              <h3>Identificação do responsável</h3>
+              <div class="lp-legal-data">
+                <p><strong>Responsável/razão social:</strong> [PREENCHER]</p>
+                <p><strong>CPF/CNPJ:</strong> [PREENCHER]</p>
+                <p><strong>Endereço:</strong> [PREENCHER]</p>
+                <p><strong>Atendimento:</strong> [E-MAIL E TELEFONE A PREENCHER]</p>
+              </div>
+              <h3>Regras de uso</h3>
+              <ul>
+                <li>Utilizar informações verdadeiras e manter os dados da conta atualizados.</li>
+                <li>Proteger a senha e impedir o uso da conta por pessoas não autorizadas.</li>
+                <li>Não tentar invadir contas, contornar autenticação, explorar vulnerabilidades, interferir na disponibilidade ou acessar dados de outros usuários.</li>
+                <li>Não reproduzir, redistribuir ou explorar sem autorização marcas, textos, elementos gráficos e materiais protegidos do site. Componentes de terceiros permanecem sujeitos às próprias licenças.</li>
+                <li>Não inserir dados pessoais de terceiros ou conteúdo ilegal.</li>
+              </ul>
+              <h3>Natureza da plataforma e responsabilidade</h3>
+              <p>A plataforma é uma ferramenta de organização e acompanhamento financeiro. Os resultados dependem da qualidade e atualização das informações inseridas pelo usuário. Não é instituição financeira, corretora, consultoria de valores mobiliários, contabilidade ou assessoria jurídica e não fornece recomendação individual de investimento, crédito ou tributação.</p>
+              <p>O funcionamento depende de internet, navegador, hospedagem e fornecedores externos. Podem ocorrer manutenções, falhas de conexão ou indisponibilidades. Não há garantia de funcionamento ininterrupto. Na extensão permitida pela lei, o responsável não responde por falhas da conexão do usuário ou de serviços de terceiros que não controla. Nenhuma cláusula afasta direitos ou responsabilidades legalmente inderrogáveis.</p>
+              <p>O usuário deve conferir os resultados antes de utilizá-los para decisões financeiras, fiscais ou contábeis e manter cópias de segurança dos seus registros.</p>
+              <h3>Conteúdo de usuários e alterações</h3>
+              <p>A versão atual não possui fórum, comentários públicos ou mural de publicações. Os lançamentos são registros privados da conta. Se forem criadas funções públicas de conteúdo, os termos deverão ser atualizados para disciplinar autoria, responsabilidade e moderação. Conteúdo ilícito poderá ser tratado conforme a legislação.</p>
+              <p>Os termos poderão ser atualizados para refletir mudanças legais ou técnicas. O usuário poderá deixar de utilizar a plataforma e solicitar providências sobre seus dados pelo canal indicado na Política de Privacidade.</p>
+            </div>
+          </details>
+
+          <details class="lp-legal-item">
+            <summary><span class="lp-legal-index">03</span><span class="lp-legal-title">Política de Cookies e Preferências</span><span class="lp-legal-plus" aria-hidden="true">+</span></summary>
+            <div class="lp-legal-body">
+              <p><strong>Última atualização: 29 de novembro de 2026.</strong> O código atual não integra Google Analytics, Meta Pixel ou scripts de publicidade comportamental. A aplicação usa armazenamento local do navegador (localStorage) para sessão de autenticação, dados locais/cache da conta e preferências. Esse armazenamento não é um cookie HTTP, mas pode guardar informações no dispositivo e é informado por transparência.</p>
+              <h3>Recursos necessários</h3>
+              <p>Armazenamentos estritamente necessários ao funcionamento, autenticação e segurança podem ser utilizados para prestar o serviço solicitado. A escolha feita no banner também é armazenada localmente para que seja respeitada em visitas futuras.</p>
+              <h3>Recursos opcionais</h3>
+              <p>Estatística/analítica e marketing/publicidade permanecem desativados por padrão. Nenhuma ferramenta dessas categorias está integrada nesta versão. Se forem adicionadas, seus fornecedores, finalidades, duração e dados tratados deverão ser informados antes da ativação; as categorias opcionais poderão ser recusadas sem impedir o acesso às funções essenciais.</p>
+              <h3>Como alterar a escolha</h3>
+              <p>Use “Preferências de cookies” no rodapé para revisar ou alterar sua escolha. A retirada do consentimento interrompe novos tratamentos que dependam dessa autorização, sem invalidar o tratamento realizado anteriormente de forma válida.</p>
+              <p>Referência: <a href="https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia_orientativo_cookies_e_protecao_de_dados_pessoais" target="_blank" rel="noopener noreferrer">Guia Orientativo de Cookies e Proteção de Dados Pessoais da ANPD</a>.</p>
+            </div>
+          </details>
+
+          <details class="lp-legal-item">
+            <summary><span class="lp-legal-index">04</span><span class="lp-legal-title">Informações comerciais e direitos do consumidor</span><span class="lp-legal-plus" aria-hidden="true">+</span></summary>
+            <div class="lp-legal-body">
+              <p><strong>Situação atual:</strong> esta versão apresenta uma plataforma de organização financeira e não contém catálogo, checkout, cobrança, contratação paga ou entrega de produtos. Assim, preços, parcelamento, frete, prazo de entrega e política de troca de produtos não se aplicam à operação atualmente publicada.</p>
+              <p>Antes de iniciar vendas de produtos ou serviços, deverão ser informados em local visível: nome/razão social, CPF/CNPJ, endereços físico e eletrônico, atendimento, características da oferta, preço total e despesas adicionais, formas de pagamento, disponibilidade, prazo e custo de entrega quando aplicável, além de condições de cancelamento e reembolso.</p>
+              <h3>Direito de arrependimento</h3>
+              <p>Nas contratações de consumo realizadas fora do estabelecimento comercial, aplica-se o direito de arrependimento do art. 49 do Código de Defesa do Consumidor, no prazo de sete dias contado da assinatura ou do recebimento do produto ou serviço, conforme o caso. Exercido o direito, os valores pagos devem ser devolvidos nos termos da lei. Nenhum termo desta página restringe direitos legais do consumidor.</p>
+              <h3>Trocas, devoluções e reembolsos</h3>
+              <p>Como não há venda nem entrega de produto nesta versão, não existe procedimento comercial de troca, logística reversa ou reembolso em operação. Caso passem a existir vendas, será publicada política específica antes da contratação, com prazos, condições, procedimento, custos de envio e regras de reembolso.</p>
+              <p>Referências: <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm" target="_blank" rel="noopener noreferrer">Decreto nº 7.962/2013</a> e <a href="https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm" target="_blank" rel="noopener noreferrer">Código de Defesa do Consumidor</a>.</p>
+            </div>
+          </details>
+
+          <details class="lp-legal-item">
+            <summary><span class="lp-legal-index">05</span><span class="lp-legal-title">Propriedade intelectual e direitos autorais</span><span class="lp-legal-plus" aria-hidden="true">+</span></summary>
+            <div class="lp-legal-body">
+              <p>O nome, a identidade visual, a logomarca LKS INVESTIMENTOS, os textos, a organização visual e os materiais próprios são protegidos pela legislação aplicável, sem prejuízo dos direitos de terceiros. Não é concedida autorização geral para reproduzir, modificar, revender ou redistribuir esses materiais.</p>
+              <p>Bibliotecas, fontes, ícones e demais componentes de terceiros permanecem sujeitos às licenças dos respectivos titulares. A referência a uma marca de terceiro não significa patrocínio, parceria ou endosso. Marcas de terceiros não devem ser utilizadas de modo a criar confusão sobre origem, afiliação ou autorização.</p>
+              <p><strong>© 2026 LKS INVESTIMENTOS. Todos os direitos reservados.</strong></p>
+            </div>
+          </details>
+
+          <details class="lp-legal-item">
+            <summary><span class="lp-legal-index">06</span><span class="lp-legal-title">Segurança, registros de acesso e acessibilidade</span><span class="lp-legal-plus" aria-hidden="true">+</span></summary>
+            <div class="lp-legal-body">
+              <h3>Segurança</h3>
+              <p>O site é disponibilizado por HTTPS. A autenticação e a base financeira utilizam Supabase, com políticas RLS para restringir cada conta aos próprios registros. HTTPS e controles de banco de dados reduzem riscos, mas não eliminam todas as ameaças. O usuário deve proteger seus dispositivos, senhas e cópias de segurança.</p>
+              <h3>Registros de acesso</h3>
+              <p>O código da aplicação guarda os dados de dispositivo descritos na Política de Privacidade. Provedores de infraestrutura podem gerar registros técnicos de conexão. O dever de guarda de seis meses do art. 15 do Marco Civil da Internet se aplica aos provedores que atendam aos requisitos desse artigo, sob sigilo e em ambiente controlado e seguro; não se deve presumir que toda página ou pessoa física esteja automaticamente sujeita à mesma obrigação.</p>
+              <h3>Acessibilidade</h3>
+              <p>A página busca oferecer estrutura semântica, textos alternativos nas imagens informativas, contraste legível, navegação por teclado, foco visível e adaptação a telas menores. A acessibilidade precisa ser testada e revisada continuamente; informe barreiras pelo canal de atendimento indicado nesta página. Não declaramos certificação ou conformidade técnica integral sem auditoria específica.</p>
+              <p>Referência: <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm" target="_blank" rel="noopener noreferrer">Lei nº 13.146/2015, art. 63</a>.</p>
+            </div>
+          </details>
+        </div>
+        <div class="lp-legal-bottom">
+          <span>Conteúdo informativo. A documentação final exige identificação do controlador, canais ativos e revisão jurídica adequada à operação.</span>
+          <button type="button" class="lp-btn lp-btn-outline" onclick="openCookieSettings()">Preferências de cookies</button>
+        </div>
+      </div>
+    </section>
+
   <footer class="lp-footer">
     <div class="lp-container lp-footer-inner">
       <a class="lp-brand lp-footer-brand" href="#inicio"><img src="assets/lks-investimentos-logo-v2.svg?v=3" alt=""><span><strong>LKS INVESTIMENTOS</strong><small>GESTÃO FINANCEIRA E PATRIMONIAL</small></span></a>
-      <div class="lp-footer-copy">© 2026 LKS INVESTIMENTOS. Todos os direitos reservados.<br><small>Ferramenta de organização e acompanhamento financeiro. Não constitui recomendação de investimento.</small></div>
+      <div class="lp-footer-copy">© 2026 LKS INVESTIMENTOS. Todos os direitos reservados.<br><small>Ferramenta de organização e acompanhamento financeiro. Não constitui recomendação de investimento.</small><br><button type="button" class="lp-footer-cookie" onclick="openCookieSettings()">Preferências de cookies</button></div>
     </div>
   </footer>
+</div>
+
+
+<div class="lp-cookie-banner" id="cookieBanner" role="region" aria-label="Preferências de cookies" aria-live="polite">
+  <div class="lp-cookie-inner">
+    <div class="lp-cookie-copy">
+      <strong>Privacidade e preferências de cookies</strong>
+      <p>O código atual não integra Google Analytics, Meta Pixel ou publicidade comportamental. Utilizamos armazenamento local necessário à sessão, à aplicação e às preferências. Você pode aceitar ou recusar categorias opcionais, atualmente desativadas.</p>
+    </div>
+    <div class="lp-cookie-actions">
+      <button type="button" onclick="saveCookieConsent(false)">Recusar opcionais</button>
+      <button type="button" onclick="toggleCookieSettings()">Configurar</button>
+      <button type="button" class="primary" onclick="saveCookieConsent(true)">Aceitar opcionais</button>
+    </div>
+  </div>
+  <div class="lp-cookie-settings" id="cookieSettings">
+    <div class="lp-cookie-options">
+      <label class="lp-cookie-option"><input type="checkbox" checked disabled><span><strong>Necessários</strong>Armazenamento essencial para autenticação, segurança e funcionamento. Sempre ativo.</span></label>
+      <label class="lp-cookie-option"><input type="checkbox" id="cookieAnalytics"><span><strong>Estatística</strong>Ferramentas de medição de audiência. Nenhuma ferramenta desta categoria está integrada nesta versão.</span></label>
+      <label class="lp-cookie-option"><input type="checkbox" id="cookieMarketing"><span><strong>Marketing</strong>Rastreadores de publicidade e perfis. Nenhuma ferramenta desta categoria está integrada nesta versão.</span></label>
+    </div>
+    <p class="lp-cookie-settings-note">As categorias opcionais ficam desativadas por padrão. Qualquer ferramenta futura deverá ser identificada antes de sua ativação.</p>
+    <div class="lp-cookie-actions" style="margin-top:10px"><button type="button" class="primary" onclick="saveConfiguredCookieConsent()">Salvar minhas escolhas</button></div>
+  </div>
 </div>
 
 <div class="app" id="financialApp" style="display:none">
@@ -509,6 +720,7 @@ let data=loadData(),editing=null;
 const CLOUD_CONFIG_KEY='planejamentoFinanceiroPessoal_supabase_v1';
 const DEVICE_ID_KEY='planejamentoFinanceiroPessoal_device_id_v1';
 let cloudClient=null,cloudUser=null,cloudConfig=null,cloudLoadedUserId=null,cloudActivatingUserId=null,cloudSaveTimer=null,cloudSaveQueue=Promise.resolve(),cloudLocalMode=false,cloudLastError='',cloudVersion=null,cloudConflict=false;
+let pendingCloudSessionUser=null;
 function hasMeaningfulLocalData(d=data){return ['transactions','investments','assets','liabilities','goals','snapshots'].some(k=>Array.isArray(d[k])&&d[k].length>0)||((d.settings?.essentialMonthly||0)>0)||((d.settings?.defaultMonth||currentMonth())!==currentMonth())}
 function normalizeFinancialData(incoming){const base=freshData();if(!incoming||typeof incoming!=='object'||Array.isArray(incoming))return base;return {...base,...incoming,settings:{...base.settings,...(incoming.settings||{})},transactions:Array.isArray(incoming.transactions)?incoming.transactions:[],investments:Array.isArray(incoming.investments)?incoming.investments:[],assets:Array.isArray(incoming.assets)?incoming.assets:[],liabilities:Array.isArray(incoming.liabilities)?incoming.liabilities:[],goals:Array.isArray(incoming.goals)?incoming.goals:[],budgets:Array.isArray(incoming.budgets)?incoming.budgets:base.budgets,snapshots:Array.isArray(incoming.snapshots)?incoming.snapshots:[]}}
 function readCloudConfig(){try{return JSON.parse(localStorage.getItem(CLOUD_CONFIG_KEY)||'null')}catch{return null}}
@@ -523,8 +735,42 @@ function showLandingPage(){
   $('landingPage').style.display='block';
   window.scrollTo({top:0,behavior:'smooth'});
 }
+const COOKIE_CONSENT_KEY='lksInvestimentos_cookie_consent_v1';
+function showCookieBanner(){
+  try{if(!localStorage.getItem(COOKIE_CONSENT_KEY))$('cookieBanner').classList.add('show')}
+  catch(e){$('cookieBanner').classList.add('show')}
+}
+function saveCookieConsent(acceptedOptional){
+  const choice={necessary:true,analytics:!!acceptedOptional,marketing:!!acceptedOptional,savedAt:new Date().toISOString()};
+  try{localStorage.setItem(COOKIE_CONSENT_KEY,JSON.stringify(choice))}catch(e){}
+  $('cookieSettings').classList.remove('show');$('cookieBanner').classList.remove('show');
+}
+function toggleCookieSettings(){
+  const panel=$('cookieSettings'),opening=!panel.classList.contains('show');
+  panel.classList.toggle('show',opening);
+  if(opening){
+    try{const saved=JSON.parse(localStorage.getItem(COOKIE_CONSENT_KEY)||'{}');$('cookieAnalytics').checked=!!saved.analytics;$('cookieMarketing').checked=!!saved.marketing}catch(e){}
+  }
+}
+function saveConfiguredCookieConsent(){
+  const choice={necessary:true,analytics:$('cookieAnalytics').checked,marketing:$('cookieMarketing').checked,savedAt:new Date().toISOString()};
+  try{localStorage.setItem(COOKIE_CONSENT_KEY,JSON.stringify(choice))}catch(e){}
+  $('cookieSettings').classList.remove('show');$('cookieBanner').classList.remove('show');
+}
+function openCookieSettings(){
+  $('cookieBanner').classList.add('show');$('cookieSettings').classList.add('show');
+  try{const saved=JSON.parse(localStorage.getItem(COOKIE_CONSENT_KEY)||'{}');$('cookieAnalytics').checked=!!saved.analytics;$('cookieMarketing').checked=!!saved.marketing}catch(e){}
+}
+
 function openPlatform(){
   showFinancialApp();
+  if(pendingCloudSessionUser&&!cloudLoadedUserId){
+    const user=pendingCloudSessionUser;
+    pendingCloudSessionUser=null;
+    activateCloudUser(user);
+    return;
+  }
+  if(cloudUser&&cloudLoadedUserId===cloudUser.id){renderAll();return}
   showCloudGate(false);
 }
 function showCloudGate(setup=false){
@@ -707,6 +953,7 @@ async function signOutCloud(){
   }catch(e){alert('Não foi possível concluir a saída: '+(e.message||'erro desconhecido'))}
 }
 async function initCloud(){
+  showCookieBanner();
   const embedded=DEFAULT_SUPABASE_URL&&DEFAULT_SUPABASE_PUBLISHABLE_KEY?{url:DEFAULT_SUPABASE_URL,key:DEFAULT_SUPABASE_PUBLISHABLE_KEY}:null;
   cloudConfig=embedded||readCloudConfig();
   if(!cloudConfig){showFinancialApp();cloudStatus('Configuração pendente');showCloudGate(true);return}
@@ -720,13 +967,20 @@ async function initCloud(){
     const recoveryLink=window.location.hash.includes('type=recovery');
     if(recoveryLink){
       cloudUser=null;cloudStatus('Recuperação de senha');showPasswordRecoveryBox();
-    }else if(sessionData.session){showFinancialApp();await activateCloudUser(sessionData.session.user)}
-    else{STORAGE_KEY=BASE_STORAGE_KEY;data=loadData();cloudStatus('Aguardando login')}
+    }else if(sessionData.session){
+      pendingCloudSessionUser=sessionData.session.user;
+      STORAGE_KEY=BASE_STORAGE_KEY;data=loadData();
+      cloudStatus('Conta reconhecida — acesse a plataforma para continuar');
+    }else{
+      pendingCloudSessionUser=null;
+      STORAGE_KEY=BASE_STORAGE_KEY;data=loadData();
+      cloudStatus('Aguardando login');
+    }
     cloudClient.auth.onAuthStateChange((event,session)=>{
       setTimeout(()=>{
         if(event==='PASSWORD_RECOVERY'){showPasswordRecoveryBox();return}
         if(event==='SIGNED_OUT'){
-          cloudUser=null;cloudLoadedUserId=null;cloudVersion=null;cloudConflict=false;
+          cloudUser=null;cloudLoadedUserId=null;cloudVersion=null;cloudConflict=false;pendingCloudSessionUser=null;
           STORAGE_KEY=BASE_STORAGE_KEY;data=loadData();showLandingPage();cloudStatus('Desconectado');
         }else if(session&&cloudLoadedUserId!==session.user.id&&cloudActivatingUserId!==session.user.id){activateCloudUser(session.user)}
       },0)
