@@ -396,7 +396,10 @@ async function initCloud(){
     if($('cloudKeyInput'))$('cloudKeyInput').value=cloudConfig.key||'';
     const {data:sessionData,error}=await cloudClient.auth.getSession();
     if(error)throw error;
-    if(sessionData.session)await activateCloudUser(sessionData.session.user);
+    const recoveryLink=window.location.hash.includes('type=recovery');
+    if(recoveryLink){
+      cloudUser=null;cloudStatus('Recuperação de senha');showPasswordRecoveryBox();
+    }else if(sessionData.session)await activateCloudUser(sessionData.session.user);
     else{STORAGE_KEY=BASE_STORAGE_KEY;data=loadData();cloudStatus('Aguardando login');showCloudGate(false)}
     cloudClient.auth.onAuthStateChange((event,session)=>{
       setTimeout(()=>{
