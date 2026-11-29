@@ -273,7 +273,7 @@
     </div>
   </header>
 
-  <main id="lp-main-content">
+  <main id="lp-main-content" tabindex="-1">
     <section class="lp-hero" id="inicio">
       <div class="lp-container lp-hero-grid">
         <div class="lp-hero-copy">
@@ -982,7 +982,9 @@ async function initCloud(){
         if(event==='SIGNED_OUT'){
           cloudUser=null;cloudLoadedUserId=null;cloudVersion=null;cloudConflict=false;pendingCloudSessionUser=null;
           STORAGE_KEY=BASE_STORAGE_KEY;data=loadData();showLandingPage();cloudStatus('Desconectado');
-        }else if(session&&cloudLoadedUserId!==session.user.id&&cloudActivatingUserId!==session.user.id){activateCloudUser(session.user)}
+        }else if(session&&cloudLoadedUserId!==session.user.id&&cloudActivatingUserId!==session.user.id){
+          pendingCloudSessionUser=session.user;
+        }
       },0)
     });
   }catch(e){showFinancialApp();cloudStatus('Configuração inválida','error');showCloudGate(true);showAuthMessage('Falha ao iniciar a conexão: '+(e.message||'verifique URL, chave e estrutura SQL.'),'error')}
