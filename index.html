@@ -1044,7 +1044,7 @@ function recurringMonthlyEquivalent(item){const amount=Math.max(0,Number(item.am
 function typeLabel(t){return t==='income'?'Receita':t==='expense'?'Despesa':'Transferência'}
 function monthLabel(m){if(!m)return '';const [y,mo]=m.split('-');return `${MONTHS[Number(mo)-1]}/${y}`}
 function tableEmpty(msg='Nenhum registro encontrado.'){return `<div class="empty"><strong>${msg}</strong>Cadastre informações para que os indicadores sejam calculados.</div>`}
-function actionButtons(type,id){return `<button class="btn small" onclick="editItem('${type}','${id}')">Editar</button> <button class="btn small danger" onclick="deleteItem('${type}','${id}')">Excluir</button>`}
+function actionButtons(type,id){return `<span class="row-actions"><button type="button" class="btn small" aria-label="Editar registro" title="Editar" onclick="editItem('${type}','${id}')">Editar</button> <button type="button" class="btn small danger" aria-label="Excluir registro" title="Excluir" onclick="deleteItem('${type}','${id}')">Excluir</button></span>`}
 function navigate(page){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+page).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('crumbTitle').textContent='/ '+({dashboard:'Painel geral',transactions:'Lançamentos',budget:'Orçamento',investments:'Investimentos',patrimony:'Patrimônio e dívidas',goals:'Metas financeiras',reports:'Relatórios',settings:'Configurações'}[page]||page);window.scrollTo({top:0,behavior:'smooth'});renderAll()}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
 function init(){const now=new Date();$('todayLabel').textContent=now.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});$('dashMonth').value=data.settings.defaultMonth||currentMonth();$('txMonth').value=currentMonth();$('budgetMonth').value=currentMonth();$('defaultMonth').value=data.settings.defaultMonth||currentMonth();$('essentialMonthly').value=data.settings.essentialMonthly||'';$('reserveMonthsSetting').value=String(data.settings.reserveMonths||6);const years=[now.getFullYear()-2,now.getFullYear()-1,now.getFullYear(),now.getFullYear()+1];$('chartYear').innerHTML=years.map(y=>`<option value="${y}" ${y===now.getFullYear()?'selected':''}>${y}</option>`).join('');['dashMonth','txMonth','budgetMonth','chartYear','txType','txCategory','txSearch'].forEach(id=>$(id).addEventListener('change',renderAll));$('txSearch').addEventListener('input',renderTransactions);$('settingsForm').addEventListener('submit',saveSettings);$('importFile').addEventListener('change',importBackup);$('modalForm').addEventListener('submit',submitModal);renderAll()}
@@ -1085,20 +1085,190 @@ function renderSettings(){$('essentialMonthly').value=data.settings.essentialMon
 function saveSettings(e){e.preventDefault();data.settings.essentialMonthly=Math.max(0,Number($('essentialMonthly').value)||0);data.settings.reserveMonths=Number($('reserveMonthsSetting').value)||6;data.settings.defaultMonth=$('defaultMonth').value||currentMonth();$('dashMonth').value=data.settings.defaultMonth;save();alert('Parâmetros salvos.')}
 function field(name,label,type='text',opts={}){return {name,label,type,...opts}}
 function selectField(name,label,options,extra={}){return {name,label,type:'select',options,...extra}}
-function openForm(type,defaultType){editing=null;let title='',fields=[];if(type==='transaction'){title='Novo lançamento';fields=[selectField('type','Tipo de movimentação',[{value:'income',label:'Receita'},{value:'expense',label:'Despesa'},{value:'transfer',label:'Transferência'}],{value:defaultType||'expense'}),field('date','Data','date',{value:todayISO(),required:true}),field('description','Descrição','text',{required:true,full:true,placeholder:'Ex.: salário, supermercado, combustível'}),selectField('category','Categoria',CATEGORIES[defaultType||'expense'].map(x=>({value:x,label:x})),{value:(CATEGORIES[defaultType||'expense'][0])}),field('amount','Valor (R$)','number',{required:true,min:0.01,step:'0.01'}),field('account','Conta / meio de pagamento','text',{placeholder:'Ex.: conta corrente, cartão'})]}
-if(type==='investment'){title='Cadastrar investimento';fields=[field('name','Nome da aplicação','text',{required:true,full:true}),selectField('type','Classe do ativo',['Pós-fixado','Prefixado','Inflação','Ações','Fundos imobiliários','Fundos','ETF','Exterior','Previdência','Criptoativos','Outro'].map(x=>({value:x,label:x}))),field('institution','Instituição / corretora','text'),field('invested','Capital investido (R$)','number',{required:true,min:0,step:'0.01'}),field('current','Valor atual (R$)','number',{required:true,min:0,step:'0.01'}),selectField('liquidity','Liquidez',['Imediata','Diária','Até 1 dia','Até 30 dias','Acima de 30 dias','No vencimento','Sem liquidez definida'].map(x=>({value:x,label:x}))),{...selectField('isReserve','Compõe a reserva de emergência?',[{value:'false',label:'Não'},{value:'true',label:'Sim'}]),full:true}]}
-if(type==='asset'){title='Cadastrar bem ou ativo';fields=[field('name','Descrição do bem','text',{required:true,full:true}),selectField('type','Categoria',['Dinheiro e contas','Imóvel','Veículo','Equipamentos','Reserva de emergência','Outros bens'].map(x=>({value:x,label:x}))),field('value','Valor estimado atual (R$)','number',{required:true,min:0,step:'0.01'}),field('notes','Observação','text',{full:true})]}
-if(type==='liability'){title='Cadastrar dívida';fields=[field('name','Descrição da dívida','text',{required:true,full:true}),selectField('type','Tipo',['Financiamento','Empréstimo','Cartão de crédito','Consignado','Impostos','Outra obrigação'].map(x=>({value:x,label:x}))),field('balance','Saldo devedor atual (R$)','number',{required:true,min:0,step:'0.01'}),field('installment','Parcela mensal (R$)','number',{min:0,step:'0.01'}),field('notes','Observação','text',{full:true})]}
-if(type==='goal'){title='Criar meta financeira';fields=[field('name','Nome da meta','text',{required:true,full:true}),field('target','Valor desejado (R$)','number',{required:true,min:0.01,step:'0.01'}),field('current','Valor já acumulado (R$)','number',{min:0,step:'0.01'}),field('dueDate','Prazo desejado','date'),selectField('priority','Prioridade',['Alta','Média','Baixa'].map(x=>({value:x,label:x}))),field('notes','Observação','text',{full:true})]}
-if(type==='budget'){title='Definir limite de orçamento';fields=[selectField('category','Categoria',CATEGORIES.expense.map(x=>({value:x,label:x}))),field('limit','Limite mensal (R$)','number',{required:true,min:0,step:'0.01'})]}
-showModal(type,title,fields)}
-function showModal(type,title,fields,obj={}){$('modalTitle').textContent=title;$('modalFields').innerHTML=fields.map(f=>{const val=obj[f.name]??f.value??'';let control='';if(f.type==='select'){control=`<select name="${f.name}" id="f_${f.name}" ${f.required?'required':''}>${f.options.map(o=>`<option value="${escapeHtml(o.value)}" ${String(o.value)===String(val)?'selected':''}>${escapeHtml(o.label)}</option>`).join('')}</select>`}else{control=`<input name="${f.name}" id="f_${f.name}" type="${f.type}" value="${escapeHtml(val)}" ${f.required?'required':''} ${f.min!==undefined?`min="${f.min}"`:''} ${f.step?`step="${f.step}"`:''} ${f.placeholder?`placeholder="${escapeHtml(f.placeholder)}"`:''}>`}return `<div class="field ${f.full?'full':''}"><label for="f_${f.name}">${f.label}</label>${control}</div>`}).join('');$('modalForm').dataset.type=type;$('modalBackdrop').classList.add('show');if(type==='transaction')$('f_type').addEventListener('change',updateTransactionCategories);}
-function updateTransactionCategories(){const type=$('f_type').value,el=$('f_category'),old=el.value;el.innerHTML=CATEGORIES[type].map(c=>`<option>${escapeHtml(c)}</option>`).join('');if(CATEGORIES[type].includes(old))el.value=old}
+function formDefinition(type,defaultType,obj,isEdit){
+ const today=todayISO();
+ obj=obj||{};
+ if(type==='transaction'){
+  const movement=obj.type||defaultType||'expense';
+  return {title:isEdit?'Editar lançamento':'Novo lançamento',fields:[
+   selectField('type','Tipo de movimentação',[{value:'income',label:'Receita'},{value:'expense',label:'Despesa'},{value:'transfer',label:'Transferência'}],{value:movement}),
+   field('date','Data','date',{required:true,max:today}),
+   field('description','Descrição','text',{required:true,full:true}),
+   selectField('category','Categoria',(CATEGORIES[movement]||CATEGORIES.expense).map(x=>({value:x,label:x}))),
+   field('amount','Valor (R$)','number',{required:true,min:0.01,step:'0.01'}),
+   field('account','Conta / meio de pagamento','text')
+  ]};
+ }
+ if(type==='investment')return {title:isEdit?'Editar investimento':'Cadastrar investimento',fields:[
+  field('name','Nome da aplicação','text',{required:true,full:true}),
+  selectField('type','Classe do ativo',['Pós-fixado','Prefixado','Inflação','Ações','Fundos imobiliários','Fundos','ETF','Exterior','Previdência','Criptoativos','Outro'].map(x=>({value:x,label:x}))),
+  field('institution','Instituição / corretora','text'),
+  field('invested','Capital investido (R$)','number',{required:true,min:0,step:'0.01'}),
+  field('current','Valor atual (R$)','number',{required:true,min:0,step:'0.01'}),
+  selectField('liquidity','Liquidez',['Imediata','Diária','Até 1 dia','Até 30 dias','Acima de 30 dias','No vencimento','Sem liquidez definida'].map(x=>({value:x,label:x}))),
+  {...selectField('isReserve','Compõe a reserva de emergência?',[{value:'false',label:'Não'},{value:'true',label:'Sim'}]),full:true}
+ ]};
+ if(type==='asset')return {title:isEdit?'Editar bem ou ativo':'Cadastrar bem ou ativo',fields:[
+  field('name','Descrição do bem','text',{required:true,full:true}),
+  selectField('type','Categoria',['Dinheiro e contas','Imóvel','Veículo','Equipamentos','Reserva de emergência','Outros bens'].map(x=>({value:x,label:x}))),
+  field('value','Valor estimado atual (R$)','number',{required:true,min:0,step:'0.01'}),
+  field('notes','Observação','text',{full:true})
+ ]};
+ if(type==='liability')return {title:isEdit?'Editar dívida':'Cadastrar dívida',fields:[
+  field('name','Descrição da dívida','text',{required:true,full:true}),
+  selectField('type','Tipo',['Financiamento','Empréstimo','Cartão de crédito','Consignado','Impostos','Outra obrigação'].map(x=>({value:x,label:x}))),
+  field('balance','Saldo devedor atual (R$)','number',{required:true,min:0,step:'0.01'}),
+  field('installment','Parcela mensal (R$)','number',{min:0,step:'0.01'}),
+  field('notes','Observação','text',{full:true})
+ ]};
+ if(type==='recurringExpense')return {title:isEdit?'Editar despesa recorrente':'Cadastrar despesa recorrente',fields:[
+  field('name','Nome do serviço / compromisso','text',{required:true,full:true,placeholder:'Identifique a cobrança recorrente'}),
+  selectField('category','Tipo de serviço',RECURRING_CATEGORIES.map(x=>({value:x,label:x}))),
+  selectField('frequency','Periodicidade',BILLING_FREQUENCIES.map(x=>({value:x.value,label:x.label}))),
+  field('amount','Valor cobrado por ciclo (R$)','number',{required:true,min:0.01,step:'0.01'}),
+  field('startDate','Data de início / contratação','date',{required:true,max:today}),
+  field('endDate','Data de encerramento (opcional)','date',{min:obj.startDate||'',max:today}),
+  field('notes','Observação','text',{full:true,placeholder:'Empresa, plano, reajuste ou detalhe útil'})
+ ]};
+ if(type==='goal')return {title:isEdit?'Editar meta financeira':'Criar meta financeira',fields:[
+  field('name','Nome da meta','text',{required:true,full:true}),
+  field('target','Valor desejado (R$)','number',{required:true,min:0.01,step:'0.01'}),
+  field('current','Valor já acumulado (R$)','number',{min:0,step:'0.01'}),
+  field('dueDate','Prazo desejado','date'),
+  selectField('priority','Prioridade',['Alta','Média','Baixa'].map(x=>({value:x,label:x}))),
+  field('notes','Observação','text',{full:true})
+ ]};
+ if(type==='budget')return {title:isEdit?'Editar limite de orçamento':'Definir limite de orçamento',fields:[
+  selectField('category','Categoria',CATEGORIES.expense.map(x=>({value:x,label:x}))),
+  field('limit','Limite mensal (R$)','number',{required:true,min:0,step:'0.01'})
+ ]};
+ if(type==='snapshot')return {title:'Editar posição patrimonial',fields:[
+  field('date','Data do registro','date',{required:true,max:today}),
+  field('assets','Total de ativos (R$)','number',{required:true,min:0,step:'0.01'}),
+  field('debt','Total de dívidas (R$)','number',{required:true,min:0,step:'0.01'})
+ ]};
+ return null;
+}
+function openForm(type,defaultType){
+ editing=null;
+ const def=formDefinition(type,defaultType,{},false);
+ if(!def)return;
+ showModal(type,def.title,def.fields,{});
+}
+function showModal(type,title,fields,obj){
+ obj=obj||{};
+ $('modalTitle').textContent=title;
+ $('modalFields').innerHTML=fields.map(function(f){
+  const val=obj[f.name]!==undefined&&obj[f.name]!==null?obj[f.name]:(f.value!==undefined?f.value:'');
+  let control='';
+  if(f.type==='select'){
+   const options=f.options.map(function(o){
+    return '<option value="'+escapeHtml(o.value)+'" '+(String(o.value)===String(val)?'selected':'')+'>'+escapeHtml(o.label)+'</option>';
+   }).join('');
+   control='<select name="'+f.name+'" id="f_'+f.name+'" '+(f.required?'required':'')+'>'+options+'</select>';
+  }else{
+   control='<input name="'+f.name+'" id="f_'+f.name+'" type="'+f.type+'" value="'+escapeHtml(val)+'" '+(f.required?'required':'')+
+    (f.min!==undefined&&f.min!==''?' min="'+f.min+'"':'')+
+    (f.max!==undefined&&f.max!==''?' max="'+f.max+'"':'')+
+    (f.step?' step="'+f.step+'"':'')+
+    (f.placeholder?' placeholder="'+escapeHtml(f.placeholder)+'"':'')+'>';
+  }
+  return '<div class="field '+(f.full?'full':'')+'"><label for="f_'+f.name+'">'+f.label+'</label>'+control+'</div>';
+ }).join('');
+ $('modalForm').dataset.type=type;
+ $('modalBackdrop').classList.add('show');
+ if(type==='transaction')$('f_type').addEventListener('change',updateTransactionCategories);
+ if(type==='recurringExpense')$('f_startDate').addEventListener('change',function(){
+  $('f_endDate').min=$('f_startDate').value||'';
+  if($('f_endDate').value&&$('f_endDate').value<$('f_startDate').value)$('f_endDate').value='';
+ });
+}
+function updateTransactionCategories(){
+ const type=$('f_type').value,el=$('f_category'),old=el.value;
+ el.innerHTML=(CATEGORIES[type]||CATEGORIES.expense).map(function(c){return '<option value="'+escapeHtml(c)+'">'+escapeHtml(c)+'</option>'}).join('');
+ if((CATEGORIES[type]||[]).includes(old))el.value=old;
+}
 function closeModal(){$('modalBackdrop').classList.remove('show')}
-$('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))closeModal()});
-function submitModal(e){e.preventDefault();const type=e.currentTarget.dataset.type,fd=new FormData(e.currentTarget),o=Object.fromEntries(fd.entries());let targetKey=type==='transaction'?'transactions':type==='investment'?'investments':type==='asset'?'assets':type==='liability'?'liabilities':type==='goal'?'goals':'budgets';if(type==='budget'){o.limit=Number(o.limit)||0;const existing=data.budgets.find(x=>x.category===o.category);if(existing)existing.limit=o.limit;else data.budgets.push(o)}else{if(type==='transaction'||type==='investment'||type==='asset'||type==='liability'||type==='goal'){for(const k of ['amount','invested','current','value','balance','installment','target','limit'])if(o[k]!==undefined)o[k]=Number(o[k])||0;if(o.isReserve!==undefined)o.isReserve=o.isReserve==='true';}if(editing){const arr=data[targetKey];const ix=arr.findIndex(x=>x.id===editing.id);if(ix>=0)arr[ix]={...arr[ix],...o}}else data[targetKey].push({id:uid(),...o})}editing=null;closeModal();save()}
-function editItem(type,id){let key=type==='transaction'?'transactions':type==='investment'?'investments':type==='asset'?'assets':type==='liability'?'liabilities':type==='goal'?'goals':'budgets';const obj=data[key].find(x=>type==='budget'?x.category===id:x.id===id);if(!obj)return;if(type==='budget'){openForm('budget');editing={id:obj.category};$('f_category').value=obj.category;$('f_category').value=obj.category;$('f_limit').value=obj.limit;return}editing={id};let fields=[];if(type==='transaction'){fields=[selectField('type','Tipo',[{value:'income',label:'Receita'},{value:'expense',label:'Despesa'},{value:'transfer',label:'Transferência'}]),field('date','Data','date',{required:true}),field('description','Descrição','text',{required:true,full:true}),selectField('category','Categoria',CATEGORIES[obj.type].map(x=>({value:x,label:x}))),field('amount','Valor (R$)','number',{required:true,min:0.01,step:'0.01'}),field('account','Conta / meio de pagamento','text')]}if(type==='investment'){fields=[field('name','Nome da aplicação','text',{required:true,full:true}),selectField('type','Classe do ativo',['Pós-fixado','Prefixado','Inflação','Ações','Fundos imobiliários','Fundos','ETF','Exterior','Previdência','Criptoativos','Outro'].map(x=>({value:x,label:x}))),field('institution','Instituição / corretora','text'),field('invested','Capital investido (R$)','number',{required:true,min:0,step:'0.01'}),field('current','Valor atual (R$)','number',{required:true,min:0,step:'0.01'}),selectField('liquidity','Liquidez',['Imediata','Diária','Até 1 dia','Até 30 dias','Acima de 30 dias','No vencimento','Sem liquidez definida'].map(x=>({value:x,label:x}))),selectField('isReserve','Compõe a reserva de emergência?',[{value:'false',label:'Não'},{value:'true',label:'Sim'}],{full:true})]}if(type==='asset'){fields=[field('name','Descrição do bem','text',{required:true,full:true}),selectField('type','Categoria',['Dinheiro e contas','Imóvel','Veículo','Equipamentos','Reserva de emergência','Outros bens'].map(x=>({value:x,label:x}))),field('value','Valor estimado atual (R$)','number',{required:true,min:0,step:'0.01'}),field('notes','Observação','text',{full:true})]}if(type==='liability'){fields=[field('name','Descrição da dívida','text',{required:true,full:true}),selectField('type','Tipo',['Financiamento','Empréstimo','Cartão de crédito','Consignado','Impostos','Outra obrigação'].map(x=>({value:x,label:x}))),field('balance','Saldo devedor atual (R$)','number',{required:true,min:0,step:'0.01'}),field('installment','Parcela mensal (R$)','number',{min:0,step:'0.01'}),field('notes','Observação','text',{full:true})]}if(type==='goal'){fields=[field('name','Nome da meta','text',{required:true,full:true}),field('target','Valor desejado (R$)','number',{required:true,min:0.01,step:'0.01'}),field('current','Valor já acumulado (R$)','number',{min:0,step:'0.01'}),field('dueDate','Prazo desejado','date'),selectField('priority','Prioridade',['Alta','Média','Baixa'].map(x=>({value:x,label:x}))),field('notes','Observação','text',{full:true})]}showModal(type,'Editar registro',fields,{...obj,isReserve:String(!!obj.isReserve)});}
-function deleteItem(type,id){if(!confirm('Excluir este registro? Esta ação não poderá ser desfeita.'))return;let key=type==='transaction'?'transactions':type==='investment'?'investments':type==='asset'?'assets':type==='liability'?'liabilities':type==='goal'?'goals':'budgets';data[key]=data[key].filter(x=>type==='budget'?x.category!==id:x.id!==id);save()}
+$('modalBackdrop').addEventListener('click',function(e){if(e.target===$('modalBackdrop'))closeModal()});
+function collectionKeyForType(type){
+ return ({transaction:'transactions',investment:'investments',asset:'assets',liability:'liabilities',recurringExpense:'recurringExpenses',goal:'goals',snapshot:'snapshots'})[type]||null;
+}
+function submitModal(e){
+ e.preventDefault();
+ const type=e.currentTarget.dataset.type;
+ const fd=new FormData(e.currentTarget);
+ const o=Object.fromEntries(fd.entries());
+ if(type==='budget'){
+  o.limit=Math.max(0,Number(o.limit)||0);
+  if(editing){
+   const ix=data.budgets.findIndex(function(x){return x.category===editing.id});
+   const duplicate=data.budgets.findIndex(function(x){return x.category===o.category&&x.category!==editing.id});
+   if(duplicate>=0){alert('Já existe um limite cadastrado para essa categoria.');return}
+   if(ix<0){alert('Este limite não foi encontrado. Atualize a página e tente novamente.');return}
+   data.budgets[ix]=Object.assign({},data.budgets[ix],o);
+  }else{
+   const existing=data.budgets.find(function(x){return x.category===o.category});
+   if(existing)existing.limit=o.limit;else data.budgets.push(Object.assign({},o));
+  }
+ }else{
+  const targetKey=collectionKeyForType(type);
+  if(!targetKey)return;
+  ['amount','invested','current','value','balance','installment','target','limit','assets','debt'].forEach(function(k){
+   if(o[k]!==undefined)o[k]=Number(o[k])||0;
+  });
+  if(o.isReserve!==undefined)o.isReserve=o.isReserve==='true';
+  if(type==='recurringExpense'){
+   if(!o.startDate||o.startDate>todayISO()){alert('A data de início deve ser hoje ou anterior.');return}
+   if(o.endDate&&(o.endDate<o.startDate||o.endDate>todayISO())){alert('A data de encerramento deve estar entre a contratação e hoje.');return}
+  }
+  if(type==='snapshot'){
+   const duplicate=data.snapshots.find(function(x){return x.date===o.date&&(!editing||x.id!==editing.id)});
+   if(duplicate){alert('Já existe uma posição patrimonial registrada nessa data.');return}
+   o.net=Number(o.assets)-Number(o.debt);
+  }
+  const arr=data[targetKey];
+  if(editing){
+   const ix=arr.findIndex(function(x){return String(x.id)===String(editing.id)});
+   if(ix<0){alert('Este registro não foi encontrado. Atualize a página e tente novamente.');return}
+   arr[ix]=Object.assign({},arr[ix],o);
+  }else{
+   arr.push(Object.assign({id:uid()},o));
+  }
+ }
+ editing=null;
+ closeModal();
+ save();
+}
+function editItem(type,id){
+ if(type==='budget'){
+  const obj=data.budgets.find(function(x){return x.category===id});
+  if(!obj)return;
+  const def=formDefinition(type,null,obj,true);
+  editing={id:obj.category};
+  showModal(type,def.title,def.fields,obj);
+  return;
+ }
+ const key=collectionKeyForType(type);
+ if(!key)return;
+ const obj=data[key].find(function(x){return String(x.id)===String(id)});
+ if(!obj)return;
+ const def=formDefinition(type,obj.type,obj,true);
+ if(!def)return;
+ editing={id:obj.id};
+ showModal(type,def.title,def.fields,Object.assign({},obj,{isReserve:String(!!obj.isReserve)}));
+}
+function deleteItem(type,id){
+ const label=type==='recurringExpense'?'despesa recorrente':type==='snapshot'?'posição histórica':type==='budget'?'limite de orçamento':'registro';
+ if(!confirm('Excluir este '+label+'? Esta ação não poderá ser desfeita.'))return;
+ if(type==='budget'){
+  data.budgets=data.budgets.filter(function(x){return x.category!==id});
+ }else{
+  const key=collectionKeyForType(type);
+  if(!key)return;
+  data[key]=data[key].filter(function(x){return String(x.id)!==String(id)});
+ }
+ save();
+}
 function exportBackup(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});downloadBlob(blob,`backup_financeiro_${todayISO()}.json`)}
 function exportCSV(){const rows=[['Data','Tipo','Descrição','Categoria','Conta','Valor'],...data.transactions.map(t=>[t.date,typeLabel(t.type),t.description,t.category,t.account||'',number(t.amount)])];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');downloadBlob(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),`lancamentos_financeiros_${todayISO()}.csv`)}
 function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url)}
