@@ -170,9 +170,9 @@
         </div>
         <div class="auth-actions"><button class="btn primary" onclick="completePasswordRecovery()">Salvar nova senha</button></div>
       </div>
-      <div id="authMessage" class="auth-message"></div>
       <p class="auth-small">O sistema nunca armazena sua senha. A autenticação e a recuperação são gerenciadas pelo Supabase Auth.</p>
     </div>
+    <div id="authMessage" class="auth-message"></div>
     <div id="authLoading" class="auth-message info" style="display:none"></div>
   </div>
 </div>
@@ -223,7 +223,7 @@ function showAuthLoading(message){const el=$('authLoading');el.textContent=messa
 function enterLocalMode(){cloudLocalMode=true;cloudUser=null;hideCloudGate();cloudStatus('Somente neste navegador','');renderAll()}
 function backToCloudSetup(){showCloudGate(true)}
 function setAuthMode(mode){
-  $('cloudSetupBox').style.display='none';$('cloudLoginBox').style.display='block';$('passwordRecoveryBox').style.display='none';
+  $('passwordRecoveryBox').style.display='none';
   $('authLoginPanel').style.display=mode==='login'?'block':'none';
   $('authSignupPanel').style.display=mode==='signup'?'block':'none';
   $('authForgotPanel').style.display=mode==='forgot'?'block':'none';
